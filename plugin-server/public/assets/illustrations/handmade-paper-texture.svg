@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720">
+  <rect width="720" height="720" fill="#fff8e8" opacity="0.04"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M6 18c33-9 65-8 98 3M18 52c30 5 65 2 104-8M4 96c43-7 88-4 132 10M52 4c9 33 7 72-7 118M112 6c-7 40-5 80 5 119" stroke="#786746" stroke-width="0.8" stroke-opacity="0.16"/>
+    <path d="M145 30c42-10 82-8 120 7M160 78c36 6 78 1 125-13M204 12c12 42 9 85-9 128M276 22c-9 38-7 75 5 112" stroke="#806d48" stroke-width="0.7" stroke-opacity="0.12"/>
+    <path d="M310 18c44-11 86-9 126 5M328 62c36 8 74 4 116-10M368 8c10 33 8 73-6 119M438 18c-8 39-6 78 6 118" stroke="#74633f" stroke-width="0.75" stroke-opacity="0.14"/>
+    <path d="M488 28c44-12 89-9 134 8M502 80c35 4 73 0 114-13M542 10c11 34 10 74-4 119M618 18c-9 39-7 78 7 119" stroke="#7b6946" stroke-width="0.78" stroke-opacity="0.13"/>
+    <path d="M-20 190c104-34 207-33 309 3s207 35 314-2 166-36 232 1" stroke="#7c6a46" stroke-width="1" stroke-opacity="0.11"/>
+    <path d="M-36 310c106 24 205 21 296-7 109-32 215-26 318 16 92 37 166 38 220 5" stroke="#fff1cc" stroke-width="1.2" stroke-opacity="0.22"/>
+    <path d="M-28 454c92-24 187-22 284 7 98 30 198 27 300-8 86-29 171-27 255 6" stroke="#7c6a46" stroke-width="1" stroke-opacity="0.1"/>
+    <path d="M-8 612c92 24 185 21 279-10 109-35 219-27 332 24 76 34 145 31 206-8" stroke="#fff1cc" stroke-width="1.05" stroke-opacity="0.2"/>
+  </g>
+  <g fill="#6f5f41" opacity="0.18">
+    <circle cx="76" cy="66" r="1.2"/>
+    <circle cx="184" cy="132" r="0.9"/>
+    <circle cx="318" cy="82" r="1.1"/>
+    <circle cx="536" cy="118" r="1.15"/>
+    <circle cx="640" cy="54" r="0.8"/>
+    <circle cx="116" cy="270" r="0.9"/>
+    <circle cx="276" cy="348" r="1.15"/>
+    <circle cx="442" cy="284" r="0.9"/>
+    <circle cx="676" cy="334" r="1.2"/>
+    <circle cx="52" cy="478" r="1"/>
+    <circle cx="218" cy="598" r="1.1"/>
+    <circle cx="392" cy="522" r="0.8"/>
+    <circle cx="552" cy="642" r="1.15"/>
+    <circle cx="686" cy="596" r="0.9"/>
+  </g>
+</svg>

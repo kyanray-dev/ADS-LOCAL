@@ -1,0 +1,1 @@
+window.CoastfieldData.receive("734db770790f4887","channel-143",{"first":[3035398566343,3064307924577],"total":2,"rows":[[3035398566343,"沙海之谜",9.1,"images/discovery/books/83deb41c77de6ef.webp","海洋文学","图书阅读","discovery",null,null,null,null,37,null,""],[3064307924577,"白鲸",17.9,"images/discovery/books/ef90d0e61c07690.webp","海洋文学","图书阅读","discovery",null,null,null,null,26,null,""]]});

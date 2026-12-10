@@ -1,0 +1,2011 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>生成式AI对话广告效果研究</title>
+  <meta name="description" content="下载并手动加载研究插件，了解生成式 AI 对话广告效果研究的安装步骤和数据收集范围。">
+  <link rel="icon" href="/assets/illustrations/plugin-logo-paper.svg">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #263241;
+      --soft-ink: #5d6b66;
+      --faint: #8f9d86;
+      --paper: #fff8e8;
+      --paper-deep: #f3e8c9;
+      --leaf: #6f9c63;
+      --leaf-deep: #446e53;
+      --sky: #a8d7df;
+      --water: #69b9c8;
+      --sun: #efbe67;
+      --clay: #b97758;
+      --blue: #4976cf;
+      --line: rgba(73, 88, 70, 0.22);
+      --shadow: 0 28px 70px rgba(77, 88, 72, 0.15), 0 2px 0 rgba(255, 255, 255, 0.42) inset;
+      --paper-shadow: 0 26px 54px rgba(95, 88, 61, 0.13), 0 1px 0 rgba(255, 255, 255, 0.64) inset, 0 -1px 0 rgba(91, 73, 44, 0.07) inset;
+      --paper-lift: 0 18px 36px rgba(95, 88, 61, 0.11), 7px 9px 0 rgba(164, 143, 96, 0.06), 0 1px 0 rgba(255, 255, 255, 0.72) inset, 0 -1px 0 rgba(91, 73, 44, 0.06) inset;
+      --paper-border: rgba(89, 82, 57, 0.18);
+      --paper-edge: rgba(115, 98, 63, 0.12);
+      --paper-crease: rgba(115, 98, 63, 0.08);
+      --paper-texture: url("/assets/illustrations/handmade-paper-texture.svg");
+      --radius: 8px;
+      --nav-h: 68px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 8%, rgba(168, 215, 223, 0.42), transparent 34vw),
+        radial-gradient(circle at 84% 12%, rgba(239, 190, 103, 0.34), transparent 28vw),
+        radial-gradient(ellipse at 50% 102%, rgba(111, 156, 99, 0.18), transparent 44vw),
+        linear-gradient(180deg, #fff8e8 0%, #f8efd5 40%, #fff8e8 100%);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      letter-spacing: 0;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      pointer-events: none;
+      opacity: 0.34;
+      background-image:
+        var(--paper-texture),
+        radial-gradient(circle at 18% 28%, rgba(84, 64, 42, 0.24) 0 1px, transparent 1px),
+        radial-gradient(circle at 70% 60%, rgba(84, 64, 42, 0.14) 0 1px, transparent 1px),
+        linear-gradient(90deg, rgba(84, 64, 42, 0.05) 1px, transparent 1px);
+      background-size: 560px 560px, 29px 31px, 43px 47px, 67px 67px;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 61;
+      pointer-events: none;
+      opacity: 0.18;
+      background:
+        repeating-linear-gradient(96deg, rgba(118, 100, 66, 0.16) 0 1px, transparent 1px 18px),
+        repeating-linear-gradient(6deg, rgba(255, 244, 208, 0.22) 0 1px, transparent 1px 27px);
+      mask-image: radial-gradient(ellipse at 50% 34%, #000 0 62%, transparent 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    main {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .wide-container {
+      width: min(1320px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: minmax(236px, auto) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 20px;
+      width: min(1180px, calc(100% - 32px));
+      min-height: 74px;
+      padding: 9px 12px 9px 14px;
+      border: 1px solid rgba(96, 84, 56, 0.16);
+      border-radius: 8px 8px 14px 8px;
+      background:
+        linear-gradient(180deg, rgba(255, 251, 239, 0.9), rgba(249, 239, 210, 0.84)),
+        var(--paper-texture);
+      background-size: auto, 440px 440px;
+      box-shadow: 0 19px 42px rgba(77, 88, 72, 0.12), 9px 10px 0 rgba(154, 130, 83, 0.06), 0 1px 0 rgba(255,255,255,0.76) inset;
+      backdrop-filter: blur(10px);
+      isolation: isolate;
+      transform: translateX(-50%) rotate(-0.18deg);
+    }
+
+    .topbar::before,
+    .topbar::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+    }
+
+    .topbar::before {
+      inset: 7px;
+      z-index: 0;
+      border: 1px solid rgba(115, 98, 63, 0.12);
+      border-radius: 5px 5px 11px 5px;
+      background:
+        linear-gradient(90deg, transparent 0 225px, rgba(115,98,63,0.08) 226px, transparent 227px 100%),
+        repeating-linear-gradient(180deg, rgba(115,98,63,0.045) 0 1px, transparent 1px 27px);
+    }
+
+    .topbar::after {
+      right: 22px;
+      bottom: -7px;
+      z-index: -1;
+      width: 112px;
+      height: 14px;
+      border-radius: 50%;
+      background: rgba(91, 73, 44, 0.12);
+      filter: blur(9px);
+      transform: rotate(1.2deg);
+    }
+
+    .topbar > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand {
+      display: inline-grid;
+      grid-template-columns: 58px auto;
+      align-items: center;
+      gap: 12px;
+      width: max-content;
+      min-width: 0;
+      padding: 4px 18px 4px 2px;
+      border-right: 1px solid rgba(115, 98, 63, 0.13);
+      font-weight: 900;
+    }
+
+    .brand img {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      box-shadow: 0 14px 28px rgba(77, 88, 72, 0.16), 0 0 0 1px rgba(96, 84, 56, 0.08);
+      transform: rotate(-2deg);
+    }
+
+    .brand span {
+      display: grid;
+      gap: 4px;
+      color: #263241;
+      font-family: "Noto Serif SC", "Songti SC", STSong, serif;
+      font-size: 15px;
+      line-height: 1.08;
+      text-wrap: nowrap;
+    }
+
+    .brand small {
+      color: #66755f;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: flex-end;
+      justify-self: center;
+      justify-content: center;
+      gap: 8px;
+      min-width: 0;
+      padding: 0 6px;
+      border: 0;
+      background: transparent;
+    }
+
+    .nav a,
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .nav a {
+      position: relative;
+      min-height: 39px;
+      padding: 0 15px;
+      border: 1px solid rgba(104, 91, 60, 0.14);
+      border-bottom-color: rgba(104, 91, 60, 0.24);
+      border-radius: 7px 7px 3px 3px;
+      color: #4f6251;
+      background:
+        linear-gradient(180deg, rgba(255, 249, 232, 0.9), rgba(238, 230, 199, 0.68)),
+        var(--paper-texture);
+      background-size: auto, 330px 330px;
+      box-shadow: 0 9px 18px rgba(77, 88, 72, 0.08), 0 1px 0 rgba(255,255,255,0.72) inset;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .nav a:nth-child(1) {
+      transform: rotate(-1.2deg);
+    }
+
+    .nav a:nth-child(2) {
+      background:
+        linear-gradient(180deg, rgba(238, 247, 222, 0.88), rgba(233, 227, 196, 0.64)),
+        var(--paper-texture);
+      background-size: auto, 330px 330px;
+      transform: rotate(0.8deg) translateY(2px);
+    }
+
+    .nav a:nth-child(3) {
+      background:
+        linear-gradient(180deg, rgba(232, 246, 246, 0.86), rgba(236, 229, 199, 0.68)),
+        var(--paper-texture);
+      background-size: auto, 330px 330px;
+      transform: rotate(-0.4deg);
+    }
+
+    .nav a:nth-child(4) {
+      background:
+        linear-gradient(180deg, rgba(255, 239, 216, 0.88), rgba(235, 226, 196, 0.68)),
+        var(--paper-texture);
+      background-size: auto, 330px 330px;
+      transform: rotate(1deg) translateY(1px);
+    }
+
+    .nav a::after {
+      content: "";
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 5px;
+      height: 1px;
+      background: rgba(96, 84, 56, 0.16);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+
+    .nav a:hover {
+      color: #263241;
+      box-shadow: 0 13px 22px rgba(77, 88, 72, 0.12), 0 1px 0 rgba(255,255,255,0.72) inset;
+    }
+
+    .nav a:hover::after {
+      transform: scaleX(1);
+    }
+
+    .nav-cta {
+      justify-self: end;
+      min-height: 50px;
+      padding: 0 18px;
+      border: 1px solid rgba(68, 110, 83, 0.22);
+      border-radius: 999px;
+      color: #fffaf0;
+      background:
+        radial-gradient(circle at 24% 18%, rgba(255,255,255,0.23), transparent 28%),
+        linear-gradient(135deg, rgba(68, 110, 83, 0.96), rgba(73, 118, 207, 0.94)),
+        var(--paper-texture);
+      background-size: auto, auto, 320px 320px;
+      box-shadow: 0 14px 30px rgba(73, 118, 207, 0.18), 0 1px 0 rgba(255,255,255,0.28) inset;
+      font-size: 13px;
+      font-weight: 900;
+      transform: rotate(1.1deg);
+    }
+
+    .button,
+    .platform-chip,
+    .paper-card,
+    .journey-card,
+    .note-card {
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .button:hover,
+    .platform-chip:hover,
+    .paper-card:hover,
+    .journey-card:hover,
+    .note-card:hover,
+    .nav-cta:hover {
+      transform: translateY(-2px) rotate(-0.2deg);
+    }
+
+    .paper-window,
+    .ad-note,
+    .scene-caption,
+    .platform-chip,
+    .paper-card,
+    .journey-panels,
+    .note-card,
+    .install-card,
+    .privacy-card,
+    .final-cta {
+      background-blend-mode: normal, multiply, normal;
+      background-size: auto, 480px 480px, auto;
+    }
+
+    .paper-window,
+    .scene-caption,
+    .paper-card,
+    .journey-panels,
+    .note-card,
+    .install-card,
+    .privacy-card,
+    .final-cta {
+      border-color: var(--paper-border);
+      outline: 1px solid rgba(255, 255, 255, 0.42);
+      outline-offset: -6px;
+      isolation: isolate;
+    }
+
+    .paper-window::after,
+    .ad-note::after,
+    .scene-caption::after,
+    .paper-card::after,
+    .journey-panels::after,
+    .note-card::after,
+    .install-card::after,
+    .privacy-card::after,
+    .final-cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0.4;
+      background:
+        var(--paper-texture),
+        linear-gradient(108deg, transparent 0 46%, rgba(111, 94, 63, 0.12) 47%, transparent 49% 100%),
+        radial-gradient(circle at 16% 22%, rgba(91, 73, 44, 0.16) 0 1px, transparent 1px),
+        radial-gradient(circle at 76% 70%, rgba(91, 73, 44, 0.1) 0 1px, transparent 1px);
+      background-size: 520px 520px, auto, 37px 41px, 53px 47px;
+    }
+
+    .button-primary {
+      background:
+        linear-gradient(135deg, rgba(70, 122, 91, 0.96), rgba(73, 118, 207, 0.96)),
+        var(--paper-texture);
+      background-size: auto, 320px 320px;
+    }
+
+    .paper-window::after,
+    .ad-note::after,
+    .scene-caption::after {
+      opacity: 0.38;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      overflow: hidden;
+      padding: 142px 0 86px;
+      background:
+        linear-gradient(90deg, rgba(255,248,232,0.96) 0%, rgba(255,248,232,0.78) 37%, rgba(255,248,232,0.34) 62%, rgba(255,248,232,0.76) 100%),
+        linear-gradient(180deg, rgba(255,248,232,0.04) 0%, rgba(255,248,232,0.2) 48%, rgba(255,248,232,0.96) 100%),
+        url("/assets/illustrations/paper-hero-scene.svg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.8;
+      background:
+        var(--paper-texture),
+        radial-gradient(ellipse at 24% 44%, rgba(255, 248, 232, 0.96), transparent 46%),
+        radial-gradient(ellipse at 74% 24%, rgba(255, 248, 232, 0.18), transparent 42%);
+      background-size: 640px 640px, auto, auto;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto -8% -2px;
+      z-index: 1;
+      height: 170px;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(255,248,232,0), rgba(255,248,232,0.78) 54%, #fff8e8 100%),
+        var(--paper-texture);
+      background-size: auto, 520px 520px;
+      opacity: 0.98;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 0.62fr);
+      align-items: center;
+      gap: 58px;
+      min-height: calc(100svh - 228px);
+    }
+
+    h2,
+    h3 {
+      font-family: "Noto Serif SC", "Songti SC", STSong, serif;
+      font-weight: 900;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: min(1040px, calc(100vw - 40px));
+      margin-bottom: 24px;
+      font-size: clamp(3.4rem, 6.5vw, 7rem);
+      line-height: 0.94;
+      letter-spacing: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-weight: 900;
+      text-wrap: balance;
+      text-shadow: 0 1px rgba(255, 255, 255, 0.52), 0 8px 26px rgba(77,88,72,0.1);
+    }
+
+    .title-brush {
+      display: inline-block;
+      width: clamp(82px, 10vw, 142px);
+      height: clamp(42px, 5vw, 64px);
+      margin: 0 0.08em;
+      border: 2px solid rgba(73, 88, 70, 0.14);
+      border-radius: 999px;
+      vertical-align: middle;
+      background:
+        radial-gradient(circle at 28% 52%, rgba(105,185,200,0.72), transparent 26%),
+        radial-gradient(circle at 72% 48%, rgba(239,190,103,0.82), transparent 28%),
+        linear-gradient(135deg, #fff8e8, #d9efce);
+      box-shadow: inset 0 0 30px rgba(73,88,70,0.08), 0 12px 32px rgba(77,88,72,0.13);
+    }
+
+    .lead {
+      max-width: 710px;
+      margin-bottom: 0;
+      color: #42594f;
+      font-size: clamp(17px, 1.3vw, 20px);
+      line-height: 1.88;
+      text-shadow: 0 1px rgba(255,255,255,0.55);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      padding: 0 20px;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 15px;
+      font-weight: 900;
+    }
+
+    .button-primary {
+      color: #fff;
+      box-shadow: 0 18px 40px rgba(73, 118, 207, 0.22);
+    }
+
+    .button-secondary {
+      color: #2d3b2f;
+      border-color: rgba(78, 86, 64, 0.16);
+      background:
+        linear-gradient(rgba(255, 248, 232, 0.84), rgba(255, 248, 232, 0.84)),
+        var(--paper-texture);
+      background-size: auto, 340px 340px;
+      box-shadow: 0 13px 34px rgba(77,88,72,0.1);
+    }
+
+    .paper-scene {
+      position: relative;
+      min-height: 580px;
+    }
+
+    .paper-window {
+      position: absolute;
+      inset: 8px 0 0 0;
+      overflow: hidden;
+      border: 2px solid rgba(73, 88, 70, 0.18);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(145deg, rgba(255,255,255,0.5), rgba(255,248,232,0.84)),
+        var(--paper-texture),
+        linear-gradient(145deg, rgba(255,255,255,0.5), rgba(255,248,232,0.84)),
+        var(--paper);
+      box-shadow: var(--paper-shadow);
+      transform: rotate(1.6deg);
+    }
+
+    .paper-window::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.28;
+      background-image:
+        linear-gradient(rgba(87, 73, 45, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(87, 73, 45, 0.08) 1px, transparent 1px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(circle at 50% 40%, #000, transparent 76%);
+    }
+
+    .paper-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 16px;
+      border-bottom: 1px solid rgba(73,88,70,0.14);
+      background: rgba(255,248,232,0.66);
+    }
+
+    .paper-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(73, 88, 70, 0.22);
+    }
+
+    .paper-url {
+      margin-left: 10px;
+      padding: 7px 14px;
+      border: 1px solid rgba(73,88,70,0.14);
+      border-radius: 999px;
+      color: #5d6b66;
+      background: rgba(255,255,255,0.44);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .paper-chat {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      gap: 14px;
+      padding: 24px;
+    }
+
+    .paper-bubble {
+      width: 78%;
+      padding: 16px;
+      border: 1px solid rgba(73,88,70,0.14);
+      border-radius: 8px;
+      color: #42594f;
+      background:
+        linear-gradient(rgba(255,255,255,0.5), rgba(255,255,255,0.5)),
+        var(--paper-texture);
+      background-size: auto, 360px 360px;
+      box-shadow: 0 14px 30px rgba(77,88,72,0.08);
+      line-height: 1.68;
+    }
+
+    .paper-bubble.answer {
+      justify-self: end;
+      width: 82%;
+      background:
+        linear-gradient(rgba(232, 244, 219, 0.72), rgba(232, 244, 219, 0.72)),
+        var(--paper-texture);
+      background-size: auto, 360px 360px;
+    }
+
+    .ad-note {
+      position: relative;
+      margin-top: 10px;
+      padding: 18px;
+      border: 2px solid rgba(73,88,70,0.16);
+      border-radius: var(--radius);
+      color: #273d31;
+      background:
+        radial-gradient(circle at 88% 16%, rgba(255,255,255,0.82), transparent 24%),
+        var(--paper-texture),
+        linear-gradient(135deg, #f7d98a, #fff8e8 66%);
+      box-shadow: 0 18px 42px rgba(185, 119, 88, 0.15);
+      transform: rotate(-1.2deg);
+    }
+
+    .ad-note strong,
+    .ad-note span {
+      position: relative;
+      z-index: 1;
+    }
+
+    .ad-note strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .ad-note span {
+      color: #5d6b66;
+      line-height: 1.6;
+    }
+
+    .mini-platforms {
+      position: absolute;
+      right: 20px;
+      bottom: 20px;
+      z-index: 3;
+      display: flex;
+    }
+
+    .mini-platforms img {
+      width: 42px;
+      height: 42px;
+      margin-left: -10px;
+      padding: 5px;
+      border: 1px solid rgba(73,88,70,0.12);
+      border-radius: 50%;
+      background: rgba(255,255,255,0.9);
+      object-fit: contain;
+      box-shadow: 0 12px 28px rgba(77,88,72,0.14);
+    }
+
+    .scene-caption {
+      position: absolute;
+      right: -12px;
+      bottom: 46px;
+      z-index: 3;
+      width: min(350px, 78%);
+      padding: 22px;
+      border: 2px solid rgba(73,88,70,0.16);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(rgba(255,248,232,0.84), rgba(255,248,232,0.84)),
+        var(--paper-texture),
+        var(--paper);
+      background-size: auto, 440px 440px, auto;
+      box-shadow: 0 20px 50px rgba(77,88,72,0.14);
+      transform: rotate(-1deg);
+    }
+
+    .scene-caption strong,
+    .scene-caption p {
+      position: relative;
+      z-index: 1;
+    }
+
+    .scene-caption strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .scene-caption p {
+      margin-bottom: 0;
+      color: #5d6b66;
+      line-height: 1.72;
+    }
+
+    .section {
+      position: relative;
+      scroll-margin-top: 100px;
+      padding: 128px 0;
+    }
+
+    .section::before {
+      content: "";
+      position: absolute;
+      inset: 34px 0 auto;
+      height: 1px;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent, rgba(115, 98, 63, 0.12), transparent);
+    }
+
+    .section-heading {
+      position: relative;
+      display: block;
+      margin-bottom: 42px;
+      max-width: 820px;
+      padding: 0 0 0 22px;
+    }
+
+    .section-heading::before {
+      content: "";
+      position: absolute;
+      top: 0.18em;
+      bottom: 0.34em;
+      left: 0;
+      width: 3px;
+      border-radius: 999px;
+      background:
+        linear-gradient(180deg, rgba(111,156,99,0.72), rgba(239,190,103,0.64)),
+        var(--paper-texture);
+      background-size: auto, 180px 180px;
+    }
+
+    .section-heading h2 {
+      margin-bottom: 18px;
+      font-size: clamp(2.35rem, 4.8vw, 5.6rem);
+      line-height: 1;
+      letter-spacing: 0;
+      text-wrap: balance;
+    }
+
+    .section-heading p {
+      margin-bottom: 0;
+      color: #5d6b66;
+      font-size: 17px;
+      line-height: 1.82;
+      max-width: 620px;
+    }
+
+    .platform-section {
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 18% 100%, rgba(111,156,99,0.18), transparent 38%),
+        var(--paper-texture),
+        linear-gradient(180deg, rgba(255,248,232,0), rgba(231,243,209,0.74), rgba(255,248,232,0));
+      background-size: auto, 680px 680px, auto;
+      background-blend-mode: normal, multiply, normal;
+    }
+
+    .marquee-stage {
+      position: relative;
+      display: grid;
+      gap: 14px;
+      width: 100vw;
+      margin: 0 calc(50% - 50vw);
+      overflow: hidden;
+      padding: 28px 0 20px;
+      transform: rotate(-1.2deg);
+      background:
+        linear-gradient(180deg, rgba(255, 248, 232, 0), rgba(255, 248, 232, 0.32), rgba(255, 248, 232, 0));
+    }
+
+    .marquee-stage::before,
+    .marquee-stage::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      z-index: 2;
+      width: min(18vw, 220px);
+      pointer-events: none;
+    }
+
+    .marquee-stage::before {
+      left: 0;
+      background: linear-gradient(90deg, rgba(246,239,213,0.98), rgba(246,239,213,0));
+    }
+
+    .marquee-stage::after {
+      right: 0;
+      background: linear-gradient(270deg, rgba(246,239,213,0.98), rgba(246,239,213,0));
+    }
+
+    .platform-row {
+      display: flex;
+      width: max-content;
+      gap: 14px;
+      animation: marquee var(--speed, 36s) linear infinite;
+      will-change: transform;
+    }
+
+    .platform-row.reverse {
+      animation-name: marqueeReverse;
+    }
+
+    .platform-row:hover {
+      animation-play-state: paused;
+    }
+
+    .platform-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 8px 16px 8px 9px;
+      border: 1px solid rgba(73,88,70,0.16);
+      border-radius: 999px;
+      color: #263241;
+      background:
+        linear-gradient(rgba(255,248,232,0.9), rgba(255,248,232,0.9)),
+        var(--paper-texture),
+        #fff8e8;
+      background-size: auto, 340px 340px, auto;
+      box-shadow: 0 10px 22px rgba(77,88,72,0.09), 0 1px 0 rgba(255,255,255,0.74) inset;
+      font-size: 14px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .platform-chip img {
+      width: 34px;
+      height: 34px;
+      padding: 4px;
+      border: 1px solid rgba(73,88,70,0.12);
+      border-radius: 8px;
+      background: #fff;
+      object-fit: contain;
+    }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes marqueeReverse {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+
+    .paper-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-auto-flow: dense;
+      gap: 18px;
+    }
+
+    .paper-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 280px;
+      padding: 30px;
+      border: 1px solid var(--paper-border);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(rgba(255,248,232,0.9), rgba(255,248,232,0.9)),
+        var(--paper-texture),
+        #fff8e8;
+      background-size: auto, 520px 520px, auto;
+      box-shadow: var(--paper-lift);
+    }
+
+    .paper-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      z-index: 0;
+      pointer-events: none;
+      border: 1px solid rgba(115, 98, 63, 0.1);
+      border-radius: 6px;
+      opacity: 0.46;
+      background-image:
+        linear-gradient(116deg, transparent 0 35%, rgba(255,255,255,0.26) 36%, transparent 38% 100%),
+        linear-gradient(180deg, transparent 0 11px, rgba(115,98,63,0.06) 12px, transparent 13px 100%),
+        radial-gradient(circle at 20% 30%, rgba(84,64,42,0.22) 0 1px, transparent 1px),
+        radial-gradient(circle at 70% 70%, rgba(84,64,42,0.14) 0 1px, transparent 1px);
+      background-size: auto, 100% 32px, 31px 29px, 43px 41px;
+    }
+
+    .paper-card h3,
+    .paper-card p {
+      position: relative;
+      z-index: 2;
+    }
+
+    .paper-card h3 {
+      max-width: 620px;
+      margin-bottom: 14px;
+      font-size: clamp(1.8rem, 3vw, 3.2rem);
+      line-height: 1.08;
+    }
+
+    .paper-card p {
+      max-width: 620px;
+      margin-bottom: 0;
+      color: #5d6b66;
+      line-height: 1.82;
+    }
+
+    .paper-card.large {
+      grid-column: span 8;
+      min-height: 330px;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 18%, rgba(111,156,99,0.28), transparent 34%),
+        linear-gradient(rgba(232, 244, 219, 0.78), rgba(232, 244, 219, 0.78)),
+        var(--paper-texture),
+        linear-gradient(135deg, #f4f0cf, #dcefc9 58%, #b9dca2);
+      background-size: auto, 560px 560px, auto, auto;
+    }
+
+    .paper-card.large p {
+      color: #53675a;
+    }
+
+    .paper-card.small {
+      grid-column: span 4;
+      min-height: 330px;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(255,255,255,0.8), transparent 30%),
+        var(--paper-texture),
+        linear-gradient(135deg, #f7d98a, #fff8e8);
+      background-size: auto, 460px 460px, auto;
+    }
+
+    .paper-card.half {
+      grid-column: span 6;
+      min-height: 300px;
+    }
+
+    .signal-lines {
+      position: absolute;
+      inset: 28px;
+      z-index: 1;
+      opacity: 0.52;
+      background:
+        linear-gradient(90deg, transparent 0 20%, rgba(73,118,207,0.18) 20% 21%, transparent 21% 100%),
+        repeating-linear-gradient(180deg, transparent 0 27px, rgba(73,88,70,0.1) 28px 29px);
+      mask-image: radial-gradient(circle at 78% 30%, #000, transparent 68%);
+    }
+
+    .leaf-count {
+      position: absolute;
+      right: 22px;
+      bottom: 16px;
+      z-index: 1;
+      color: rgba(73,88,70,0.13);
+      font-size: clamp(5rem, 8vw, 8.5rem);
+      font-weight: 900;
+      line-height: 0.82;
+    }
+
+    .journey-panels {
+      display: flex;
+      min-height: 540px;
+      border: 1px solid var(--paper-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background:
+        linear-gradient(rgba(255,248,232,0.84), rgba(255,248,232,0.84)),
+        var(--paper-texture),
+        #fff8e8;
+      background-size: auto, 560px 560px, auto;
+      box-shadow: var(--paper-lift);
+      position: relative;
+    }
+
+    .journey-panels::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      z-index: 1;
+      pointer-events: none;
+      border: 1px solid rgba(115, 98, 63, 0.1);
+      border-radius: 6px;
+      background:
+        linear-gradient(90deg, transparent 0 24.8%, var(--paper-crease) 25%, transparent 25.3% 49.8%, var(--paper-crease) 50%, transparent 50.3% 74.8%, var(--paper-crease) 75%, transparent 75.3% 100%),
+        linear-gradient(180deg, rgba(255,255,255,0.18), transparent 18%, transparent 82%, rgba(115,98,63,0.05));
+    }
+
+    .journey-card {
+      position: relative;
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-width: 0;
+      overflow: hidden;
+      padding: 28px;
+      border-right: 1px dashed rgba(73,88,70,0.18);
+      transition: flex 0.55s ease, transform 0.22s ease;
+    }
+
+    .journey-card:hover {
+      flex: 1.8 1 0;
+    }
+
+    .journey-card:last-child {
+      border-right: 0;
+    }
+
+    .journey-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0.92;
+      background:
+        var(--paper-texture),
+        var(--panel-bg);
+      background-size: 470px 470px, auto;
+      background-blend-mode: multiply, normal;
+      transition: transform 0.7s ease;
+    }
+
+    .journey-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background:
+        linear-gradient(116deg, transparent 0 42%, rgba(255,255,255,0.32) 43%, transparent 45% 100%),
+        repeating-linear-gradient(180deg, rgba(92, 75, 47, 0.08) 0 1px, transparent 1px 24px);
+    }
+
+    .journey-card:hover::before {
+      transform: scale(1.06);
+    }
+
+    .journey-card h3,
+    .journey-card p {
+      position: relative;
+      z-index: 2;
+    }
+
+    .journey-card h3 {
+      margin-bottom: 10px;
+      font-size: clamp(1.6rem, 2.8vw, 3.1rem);
+      line-height: 1.04;
+    }
+
+    .journey-card p {
+      max-width: 360px;
+      margin-bottom: 0;
+      color: #5d6b66;
+      line-height: 1.74;
+    }
+
+    .install-stack {
+      display: grid;
+      gap: 18px;
+      counter-reset: steps;
+    }
+
+    .install-card {
+      position: sticky;
+      top: 106px;
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 26px;
+      min-height: 174px;
+      padding: 28px;
+      border: 1px solid var(--paper-border);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(rgba(255,248,232,0.9), rgba(255,248,232,0.9)),
+        var(--paper-texture),
+        #fff8e8;
+      background-size: auto, 520px 520px, auto;
+      box-shadow: var(--paper-lift);
+      counter-increment: steps;
+    }
+
+    .install-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      z-index: 0;
+      pointer-events: none;
+      border: 1px solid rgba(115, 98, 63, 0.1);
+      border-radius: 6px;
+      background:
+        linear-gradient(90deg, rgba(111,156,99,0.12) 0 8px, transparent 8px 100%),
+        linear-gradient(180deg, transparent 0 26px, rgba(115,98,63,0.055) 27px, transparent 28px 100%);
+      background-size: auto, 100% 34px;
+    }
+
+    .install-card::after {
+      opacity: 0.46;
+    }
+
+    .install-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .install-card:nth-child(2) {
+      top: 126px;
+    }
+
+    .install-card:nth-child(3) {
+      top: 146px;
+    }
+
+    .install-card:nth-child(4) {
+      top: 166px;
+    }
+
+    .install-index {
+      display: grid;
+      place-items: center;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(70, 122, 91, 0.96), rgba(73, 118, 207, 0.96)),
+        var(--paper-texture);
+      background-size: auto, 260px 260px;
+      font-size: 24px;
+      font-weight: 900;
+      box-shadow: 0 14px 30px rgba(73,118,207,0.18);
+    }
+
+    .install-index::before {
+      content: counter(steps);
+    }
+
+    .install-card h3 {
+      margin-bottom: 8px;
+      font-size: clamp(1.5rem, 2.2vw, 2.4rem);
+      line-height: 1.08;
+    }
+
+    .install-card p {
+      max-width: 640px;
+      margin-bottom: 0;
+      color: #5d6b66;
+      line-height: 1.74;
+    }
+
+    code {
+      padding: 3px 7px;
+      border: 1px solid rgba(73,88,70,0.18);
+      border-radius: 6px;
+      color: #315e47;
+      background: rgba(231,243,209,0.78);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.92em;
+      font-weight: 800;
+    }
+
+    .privacy-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 18px;
+    }
+
+    .privacy-card {
+      min-height: 310px;
+      padding: 32px;
+      border: 1px solid var(--paper-border);
+      border-radius: var(--radius);
+      background:
+        linear-gradient(rgba(255,248,232,0.9), rgba(255,248,232,0.9)),
+        var(--paper-texture),
+        #fff8e8;
+      background-size: auto, 520px 520px, auto;
+      box-shadow: var(--paper-lift);
+      position: relative;
+    }
+
+    .privacy-card.strong {
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 16%, rgba(105,185,200,0.22), transparent 34%),
+        linear-gradient(rgba(224,241,208,0.82), rgba(224,241,208,0.82)),
+        var(--paper-texture),
+        linear-gradient(135deg, #fff8e8, #d8edc0 62%, #a8d7df);
+      background-size: auto, auto, 560px 560px, auto;
+    }
+
+    .privacy-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      z-index: 0;
+      pointer-events: none;
+      border: 1px solid rgba(115, 98, 63, 0.1);
+      border-radius: 6px;
+      background:
+        radial-gradient(circle at 90% 14%, rgba(239,190,103,0.16), transparent 22%),
+        linear-gradient(180deg, transparent 0 25px, rgba(115,98,63,0.052) 26px, transparent 27px 100%);
+      background-size: auto, 100% 35px;
+    }
+
+    .privacy-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .privacy-card h3 {
+      margin-bottom: 12px;
+      font-size: clamp(1.8rem, 3vw, 3.3rem);
+      line-height: 1.04;
+    }
+
+    .privacy-card p {
+      color: #5d6b66;
+      line-height: 1.78;
+    }
+
+    .privacy-card.strong p {
+      color: #53675a;
+    }
+
+    .privacy-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: #5d6b66;
+      line-height: 2;
+    }
+
+    .final-cta {
+      position: relative;
+      overflow: hidden;
+      padding: clamp(42px, 8vw, 88px);
+      border: 1px solid var(--paper-border);
+      border-radius: var(--radius);
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 80% 18%, rgba(105,185,200,0.24), transparent 28%),
+        radial-gradient(circle at 12% 88%, rgba(239,190,103,0.28), transparent 30%),
+        linear-gradient(rgba(255,248,232,0.86), rgba(255,248,232,0.86)),
+        var(--paper-texture),
+        linear-gradient(135deg, #fff8e8, #e0f1d0 58%, #a8d7df);
+      background-size: auto, auto, auto, 640px 640px, auto;
+      box-shadow: var(--paper-lift);
+    }
+
+    .final-cta::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      z-index: 0;
+      pointer-events: none;
+      border: 1px solid rgba(115, 98, 63, 0.12);
+      border-radius: 6px;
+      background:
+        linear-gradient(90deg, transparent 0 48%, rgba(115,98,63,0.08) 49%, transparent 50% 100%),
+        radial-gradient(circle at 11% 18%, rgba(255,255,255,0.52), transparent 22%),
+        linear-gradient(180deg, transparent 0 32px, rgba(115,98,63,0.046) 33px, transparent 34px 100%);
+      background-size: auto, auto, 100% 42px;
+    }
+
+    .final-cta > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .final-cta h2 {
+      max-width: 920px;
+      margin-bottom: 20px;
+      font-size: clamp(3rem, 6.6vw, 7.5rem);
+      line-height: 0.94;
+    }
+
+    .final-cta p {
+      max-width: 650px;
+      margin-bottom: 34px;
+      color: #53675a;
+      font-size: 18px;
+      line-height: 1.76;
+    }
+
+    .final-cta .button {
+      color: #fff;
+      background:
+        linear-gradient(135deg, rgba(70, 122, 91, 0.96), rgba(73, 118, 207, 0.96)),
+        var(--paper-texture);
+      background-size: auto, 320px 320px;
+      box-shadow: 0 16px 40px rgba(73,118,207,0.18);
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 40px 0 54px;
+      color: #6a7568;
+      font-size: 14px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .platform-row {
+        animation: none;
+        flex-wrap: wrap;
+        width: auto;
+      }
+
+      .marquee-stage {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 1080px) {
+      .topbar {
+        grid-template-columns: auto 1fr;
+        gap: 14px;
+        width: min(940px, calc(100% - 24px));
+      }
+
+      .brand {
+        grid-template-columns: 52px auto;
+        padding-right: 14px;
+      }
+
+      .brand img {
+        width: 52px;
+        height: 52px;
+      }
+
+      .nav {
+        justify-content: flex-end;
+        gap: 6px;
+        padding-right: 0;
+      }
+
+      .nav a {
+        min-height: 37px;
+        padding: 0 12px;
+        font-size: 12px;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .hero-grid,
+      .privacy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .paper-scene {
+        min-height: 520px;
+      }
+
+      .paper-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+
+      .paper-card.large,
+      .paper-card.half,
+      .paper-card.small {
+        grid-column: span 6;
+      }
+    }
+
+    @media (max-width: 760px) {
+      :root {
+        --nav-h: 60px;
+      }
+
+      .container,
+      .wide-container {
+        width: min(100% - 28px, 1120px);
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        left: auto;
+        grid-template-columns: 1fr;
+        gap: 8px;
+        width: 100%;
+        min-height: auto;
+        padding: 8px 14px 10px;
+        border-width: 0 0 1px;
+        border-radius: 0;
+        box-shadow: 0 13px 28px rgba(77, 88, 72, 0.1), 0 1px 0 rgba(255,255,255,0.72) inset;
+        transform: none;
+      }
+
+      .topbar::before {
+        inset: 6px 10px;
+        background:
+          linear-gradient(90deg, transparent 0 142px, rgba(115,98,63,0.07) 143px, transparent 144px 100%),
+          repeating-linear-gradient(180deg, rgba(115,98,63,0.035) 0 1px, transparent 1px 25px);
+      }
+
+      .topbar::after {
+        display: none;
+      }
+
+      .brand {
+        grid-template-columns: 38px auto;
+        gap: 9px;
+        padding: 0;
+        border-right: 0;
+      }
+
+      .brand span {
+        max-width: none;
+        font-size: 13px;
+        line-height: 1.1;
+      }
+
+      .brand img {
+        width: 38px;
+        height: 38px;
+        border-radius: 13px;
+      }
+
+      .nav {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        justify-self: stretch;
+        justify-content: stretch;
+        gap: 6px;
+        padding: 0;
+        border: 0;
+        background: transparent;
+      }
+
+      .nav a {
+        min-height: 32px;
+        padding: 0 6px;
+        border-radius: 6px 6px 3px 3px;
+        font-size: 11px;
+        transform: none !important;
+      }
+
+      .nav a:nth-child(4),
+      .nav-cta {
+        display: none;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 38px 0 64px;
+      }
+
+      .hero-grid {
+        gap: 34px;
+        min-height: auto;
+      }
+
+      h1 {
+        max-width: 100%;
+        font-size: clamp(2.8rem, 12.5vw, 3.9rem);
+        line-height: 1;
+      }
+
+      .lead {
+        font-size: 16px;
+        line-height: 1.78;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+        margin-top: 26px;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .paper-scene {
+        min-height: 430px;
+      }
+
+      .paper-window {
+        inset: 0;
+        transform: none;
+      }
+
+      .paper-chat {
+        padding: 16px;
+      }
+
+      .paper-url {
+        max-width: 205px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .paper-bubble,
+      .paper-bubble.answer {
+        width: 100%;
+      }
+
+      .mini-platforms img {
+        width: 34px;
+        height: 34px;
+      }
+
+      .scene-caption {
+        right: 14px;
+        bottom: 14px;
+        left: 14px;
+        width: auto;
+        padding: 18px;
+      }
+
+      .section {
+        scroll-margin-top: 84px;
+        padding: 78px 0;
+      }
+
+      .section-heading {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+
+      .section-heading h2 {
+        font-size: clamp(2.35rem, 10.5vw, 4rem);
+      }
+
+      .marquee-stage {
+        gap: 10px;
+        transform: none;
+      }
+
+      .platform-chip {
+        min-height: 44px;
+        padding: 6px 12px 6px 7px;
+        font-size: 13px;
+      }
+
+      .platform-chip img {
+        width: 30px;
+        height: 30px;
+      }
+
+      .paper-grid {
+        display: block;
+      }
+
+      .paper-card {
+        min-height: auto;
+        margin-bottom: 14px;
+        padding: 22px;
+      }
+
+      .journey-panels {
+        display: block;
+        min-height: auto;
+      }
+
+      .journey-card {
+        min-height: 300px;
+        border-right: 0;
+        border-bottom: 1px solid rgba(73,88,70,0.14);
+      }
+
+      .journey-card:last-child {
+        border-bottom: 0;
+      }
+
+      .install-card {
+        grid-template-columns: 60px minmax(0, 1fr);
+        align-items: start;
+        gap: 16px;
+        padding: 20px;
+      }
+
+      .install-index {
+        width: 52px;
+        height: 52px;
+        font-size: 18px;
+      }
+
+      .install-card .button {
+        grid-column: 1 / -1;
+      }
+
+      .privacy-grid {
+        gap: 14px;
+      }
+
+      .privacy-card {
+        min-height: auto;
+        padding: 22px;
+      }
+
+      .final-cta h2 {
+        font-size: clamp(2.9rem, 13vw, 4.7rem);
+      }
+
+      footer {
+        flex-direction: column;
+        padding-bottom: 42px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" aria-label="页面导航">
+    <a class="brand" href="#top" aria-label="返回顶部">
+      <img src="/assets/illustrations/plugin-logo-paper.svg" alt="AI对话广告助手图标">
+      <span>AI对话广告助手<small>研究插件</small></span>
+    </a>
+    <nav class="nav">
+      <a href="#platforms">支持平台</a>
+      <a href="#research">研究说明</a>
+      <a href="#install">安装步骤</a>
+      <a href="#privacy">数据范围</a>
+    </nav>
+    <a class="nav-cta" href="/download/plugin.zip" download>下载插件</a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wide-container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">生成式 AI 对话<span class="title-brush" aria-hidden="true"></span>广告效果研究</h1>
+          <p class="lead">下载并加载研究插件，登录后照常使用支持的 AI 平台。对话涉及商品时，回复旁可能出现相关商品推荐。</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="/download/plugin.zip" download>下载研究插件</a>
+            <a class="button button-secondary" href="#install">查看安装步骤</a>
+          </div>
+        </div>
+
+        <div class="paper-scene" aria-label="研究页面手绘纸张预览">
+          <div class="paper-window">
+            <div class="paper-top" aria-hidden="true">
+              <span class="paper-dot"></span>
+              <span class="paper-dot"></span>
+              <span class="paper-dot"></span>
+              <span class="paper-url">chat.platform/research-session</span>
+            </div>
+            <div class="paper-chat">
+              <div class="paper-bubble">我正在使用 AI 对话工具完成日常任务。</div>
+              <div class="paper-bubble answer">页面中可能出现一条研究广告。</div>
+              <div class="ad-note">
+                <strong>研究广告展示</strong>
+                <span>点击感兴趣的商品即可查看详情。</span>
+              </div>
+            </div>
+            <div class="mini-platforms" aria-hidden="true">
+              <img src="/assets/platforms/chatgpt.png?v=20260616" alt="">
+              <img src="/assets/platforms/deepseek.png?v=20260616" alt="">
+              <img src="/assets/platforms/doubao.png?v=20260616" alt="">
+              <img src="/assets/platforms/kimi.png?v=20260616" alt="">
+            </div>
+          </div>
+          <div class="scene-caption">
+            <strong>只在支持平台中运行</strong>
+            <p>插件会记录推荐商品的展示和点击，用于分析广告效果。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section platform-section" id="platforms" aria-labelledby="platforms-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="platforms-title">已支持的 AI 平台</h2>
+          <p>这些平台已适配研究插件。点击任意标识可打开对应网站；悬停时列表会暂停滚动。</p>
+        </div>
+      </div>
+      <div class="marquee-stage" data-platform-stage aria-label="已支持平台弹幕"></div>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="research-title">参与前需要知道什么</h2>
+          <p>本研究关注商品推荐与对话的相关性，以及用户看到推荐后的浏览和选择。</p>
+        </div>
+        <div class="paper-grid">
+          <article class="paper-card large">
+            <h3>研究会观察什么</h3>
+            <p>我们关注研究广告是否相关、是否打扰对话，以及你是否愿意继续使用这类广告形式。</p>
+          </article>
+          <article class="paper-card small">
+            <h3>你需要做什么</h3>
+            <p>安装插件，登录研究账号，然后在支持的平台上照常对话。</p>
+            <span class="leaf-count" aria-hidden="true">3</span>
+          </article>
+          <article class="paper-card half">
+            <h3>插件会做什么</h3>
+            <p>插件会读取当前对话中的用户消息和 AI 回复片段，用于判断是否展示研究广告。</p>
+          </article>
+          <article class="paper-card half">
+            <div class="signal-lines" aria-hidden="true"></div>
+            <h3>结果如何使用</h3>
+            <p>研究团队使用广告展示、点击和商品浏览记录分析不同推荐方式的效果。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="journey-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="journey-title">参与流程</h2>
+          <p>整个流程分为四步。网页不能替你安装未上架的扩展，请按下面的步骤手动加载。</p>
+        </div>
+        <div class="journey-panels">
+          <article class="journey-card" style="--panel-bg: linear-gradient(135deg, #fff8e8, #d8edc0 68%, #f7d98a)">
+            <h3>下载</h3>
+            <p>下载本页提供的研究插件压缩包。</p>
+          </article>
+          <article class="journey-card" style="--panel-bg: linear-gradient(135deg, #fff8e8, #e0f1d0 62%, #a8d7df)">
+            <h3>加载</h3>
+            <p>解压后，在 Chrome 或 Edge 扩展管理页加载整个文件夹。</p>
+          </article>
+          <article class="journey-card" style="--panel-bg: linear-gradient(135deg, #fff8e8, #d5ead6 62%, #8ebb72)">
+            <h3>登录</h3>
+            <p>在插件面板中注册或登录研究账号。</p>
+          </article>
+          <article class="journey-card" style="--panel-bg: linear-gradient(135deg, #fff8e8, #f5d5bf 62%, #d99a76)">
+            <h3>体验</h3>
+            <p>打开支持的平台照常对话。有感兴趣的商品时，可以点开推荐查看详情。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="install-title">如何安装插件</h2>
+          <p>研究插件尚未上架 Chrome 或 Edge 扩展商店，浏览器不允许网页直接安装这类扩展。请下载压缩包，并在扩展管理页手动加载。</p>
+        </div>
+        <div class="install-stack">
+          <article class="install-card">
+            <span class="install-index" aria-hidden="true"></span>
+            <div>
+              <h3>下载研究插件</h3>
+              <p>点击本页下载按钮，保存研究插件压缩包。</p>
+            </div>
+            <a class="button button-primary" href="/download/plugin.zip" download>下载研究插件</a>
+          </article>
+          <article class="install-card">
+            <span class="install-index" aria-hidden="true"></span>
+            <div>
+              <h3>解压压缩包</h3>
+              <p>解压后保留整个 <code>plugin</code> 文件夹。后续加载时请选择这个文件夹。</p>
+            </div>
+          </article>
+          <article class="install-card">
+            <span class="install-index" aria-hidden="true"></span>
+            <div>
+              <h3>进入扩展管理页</h3>
+              <p>Chrome 输入 <code>chrome://extensions</code>，Edge 输入 <code>edge://extensions</code>，然后开启开发者模式。</p>
+            </div>
+          </article>
+          <article class="install-card">
+            <span class="install-index" aria-hidden="true"></span>
+            <div>
+              <h3>加载插件并注册</h3>
+              <p>点击“加载已解压的扩展程序”，选择解压后的 <code>plugin</code> 文件夹。插件加载成功后，注册或登录研究账号。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="container">
+        <div class="section-heading">
+          <h2 id="privacy-title">会收集哪些信息</h2>
+          <p>下面列出插件会发送到研究服务器的信息，以及明确不会读取的信息。记录只用于本次学术研究，不用于商业营销、广告投放优化或个人画像。</p>
+        </div>
+        <div class="privacy-grid">
+          <article class="privacy-card strong">
+            <h3>会记录</h3>
+            <ul>
+              <li>研究账号昵称、支持平台名称、当前页面 URL 和广告展示时间</li>
+              <li>用于匹配广告的用户消息和 AI 回复片段，AI 回复最多记录约 2000 个字符</li>
+              <li>展示的商品广告标题、类别和样式</li>
+              <li>广告进入视口和点击的时间，以及由本次广告带来的商品浏览、加购、模拟订单明细与金额。商城不收款，也无需收货地址。</li>
+            </ul>
+          </article>
+          <article class="privacy-card">
+            <h3>不会读取</h3>
+            <ul>
+              <li>账号明文密码、本地文件、支付信息</li>
+              <li>完整浏览历史、通讯录，或不在支持平台中的页面内容</li>
+              <li>浏览器中其他扩展程序的数据</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="final-title">
+      <div class="container">
+        <div class="final-cta">
+          <h2 id="final-title">开始前请先完成安装</h2>
+          <p>安装并登录后，打开任一支持平台即可开始对话。</p>
+          <a class="button" href="/download/plugin.zip" download>下载研究插件</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <span>生成式AI对话广告效果的影响因素研究，仅用于学术研究</span>
+    <div class="footer-links">
+      <a href="#platforms">支持平台</a>
+      <a href="#install">安装步骤</a>
+      <a href="#privacy">数据范围</a>
+    </div>
+  </footer>
+
+  <script src="/assets/vendor/gsap.min.js"></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js"></script>
+  <script>
+    const platformRows = [
+      {
+        speed: "34s",
+        items: [
+          ["ChatGPT", "https://chatgpt.com/", "/assets/platforms/chatgpt.png"],
+          ["DeepSeek", "https://chat.deepseek.com/", "/assets/platforms/deepseek.png"],
+          ["豆包", "https://www.doubao.com/", "/assets/platforms/doubao.png"],
+          ["通义千问", "https://chat.qwen.ai/", "/assets/platforms/tongyi.png"],
+          ["Kimi", "https://www.kimi.com/", "/assets/platforms/kimi.png"],
+          ["Claude", "https://claude.ai/", "/assets/platforms/claude.png"],
+          ["Gemini", "https://gemini.google.com/", "/assets/platforms/gemini.png"],
+          ["腾讯元宝", "https://yuanbao.tencent.com/", "/assets/platforms/yuanbao.png"],
+          ["文心一言", "https://yiyan.baidu.com/", "/assets/platforms/wenxin.png"],
+          ["讯飞星火", "https://xinghuo.xfyun.cn/", "/assets/platforms/xinghuo.png"],
+          ["智谱清言", "https://chatglm.cn/", "/assets/platforms/chatglm.png"],
+          ["Perplexity", "https://www.perplexity.ai/", "/assets/platforms/perplexity.png"]
+        ]
+      },
+      {
+        speed: "42s",
+        reverse: true,
+        items: [
+          ["Poe", "https://poe.com/", "/assets/platforms/poe.png"],
+          ["Copilot", "https://copilot.microsoft.com/", "/assets/platforms/copilot.png"],
+          ["Mistral", "https://chat.mistral.ai/", "/assets/platforms/mistral.png"],
+          ["HuggingChat", "https://huggingface.co/chat/", "/assets/platforms/huggingchat.png"],
+          ["Grok", "https://grok.com/", "/assets/platforms/grok.png"],
+          ["Meta AI", "https://www.meta.ai/", "/assets/platforms/metaai.png"],
+          ["You.com", "https://you.com/", "/assets/platforms/you.png"],
+          ["Phind", "https://www.phind.com/", "/assets/platforms/phind.png"],
+          ["OpenRouter", "https://openrouter.ai/", "/assets/platforms/openrouter.png"],
+          ["MiniMax", "https://agent.minimax.io/", "/assets/platforms/minimax.png"],
+          ["天工", "https://www.tiangong.cn/", "/assets/platforms/tiangong.png"],
+          ["秘塔 AI", "https://metaso.cn/", "/assets/platforms/metaso.png"]
+        ]
+      },
+      {
+        speed: "38s",
+        items: [
+          ["百川 AI", "https://yi.baichuan-ai.com/chat", "/assets/platforms/baichuan.png"],
+          ["Pi", "https://hey.pi.ai/", "/assets/platforms/pi.png"],
+          ["Character.AI", "https://character.ai/", "/assets/platforms/characterai.png"],
+          ["LM Arena", "https://arena.ai/", "/assets/platforms/lmarena.png"],
+          ["Reka", "https://chat.reka.ai/", "/assets/platforms/reka.png"],
+          ["Monica", "https://monica.im/", "/assets/platforms/monica.png"],
+          ["Sider", "https://sider.ai/", "/assets/platforms/sider.png"],
+          ["NotebookLM", "https://notebooklm.google.com/", "/assets/platforms/notebooklm.png"],
+          ["ima", "https://ima.qq.com/", "/assets/platforms/ima.png"],
+          ["知乎直答", "https://zhida.zhihu.com/", "/assets/platforms/zhida.png"],
+          ["商量 SenseChat", "https://chat.sensetime.com/", "/assets/platforms/sensechat.png"]
+        ]
+      }
+    ];
+
+    const platformStage = document.querySelector("[data-platform-stage]");
+    if (platformStage) {
+      platformRows.forEach((row) => {
+        const rowElement = document.createElement("div");
+        rowElement.className = `platform-row${row.reverse ? " reverse" : ""}`;
+        rowElement.style.setProperty("--speed", row.speed);
+
+        [...row.items, ...row.items].forEach(([name, href, logo]) => {
+          const chip = document.createElement("a");
+          chip.className = "platform-chip";
+          chip.href = href;
+          chip.target = "_blank";
+          chip.rel = "noopener noreferrer";
+          chip.setAttribute("aria-label", `打开 ${name}`);
+
+          const image = document.createElement("img");
+          image.src = `${logo}?v=20260616`;
+          image.alt = `${name} logo`;
+
+          const label = document.createElement("span");
+          label.textContent = name;
+
+          chip.append(image, label);
+          rowElement.append(chip);
+        });
+
+        platformStage.append(rowElement);
+      });
+    }
+
+    const runMotion = () => {
+      if (!window.gsap || !window.ScrollTrigger || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.dataset.motionStatus = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduced" : "missing";
+        return;
+      }
+
+      document.documentElement.dataset.motionStatus = "ready";
+      gsap.registerPlugin(ScrollTrigger);
+
+      gsap.from(".hero-copy > *", {
+        y: 42,
+        opacity: 0,
+        duration: 1.1,
+        stagger: 0.12,
+        ease: "power3.out",
+        clearProps: "transform"
+      });
+
+      gsap.from(".paper-window", {
+        y: 60,
+        rotate: 5,
+        scale: 0.94,
+        opacity: 0,
+        duration: 1.3,
+        ease: "power3.out",
+        clearProps: "transform"
+      });
+
+
+      gsap.utils.toArray(".paper-card, .journey-card, .privacy-card").forEach((card) => {
+        gsap.fromTo(card,
+          { y: 54, opacity: 0.28, scale: 0.97 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 1,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 84%",
+              end: "bottom 24%",
+              scrub: 0.7
+            }
+          }
+        );
+      });
+
+      gsap.utils.toArray(".install-card").forEach((card, index) => {
+        gsap.fromTo(card,
+          { y: 70, opacity: 0.36, scale: 0.97 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1 - index * 0.01,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: card,
+              start: "top 88%",
+              end: "top 36%",
+              scrub: 0.8
+            }
+          }
+        );
+      });
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", runMotion);
+    } else {
+      runMotion();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+/* Mix small amounts of the site's ink and accent into its own chat surface. */
+.ai-ad-inline[data-platform] {
+  --ad-light-accent: #506a84;
+  --ad-dark-accent: #a8c3dc;
+  --ad-radius: 13px;
+  --ad-palette: light-dark(var(--ad-light-accent), var(--ad-dark-accent));
+  --ad-accent: var(--ad-host-accent, var(--ad-palette));
+  color: inherit;
+}
+
+.ai-ad-inline[data-platform="doubao"] {
+  --ad-light-accent: #a56743;
+  --ad-dark-accent: #dca583;
+  --ad-link-ink: var(--text-link-normal, var(--ad-palette));
+  --ad-radius: 12px;
+}
+.ai-ad-inline[data-platform="chatgpt"] {
+  --ad-light-accent: #52625b;
+  --ad-dark-accent: #a8bbb2;
+  --ad-host-accent: var(--text-secondary, var(--ad-palette));
+  --ad-radius: 16px;
+}
+.ai-ad-inline[data-platform="kimi"] {
+  --ad-light-accent: #456895;
+  --ad-dark-accent: #a4bfdf;
+  --ad-host-accent: var(--Others-LinkBlue, var(--ad-palette));
+}
+.ai-ad-inline[data-platform="deepseek"] {
+  --ad-light-accent: #4568b7;
+  --ad-dark-accent: #a2bcff;
+  --ad-host-accent: var(--dsw-alias-brand-text, var(--ad-palette));
+}
+.ai-ad-inline:is([data-platform="tongyi"], [data-platform="gemini"]) {
+  --ad-light-accent: #685aab;
+  --ad-dark-accent: #bcaff2;
+  --ad-radius: 15px;
+}
+.ai-ad-inline[data-platform="tongyi"] {
+  --ad-host-accent: var(--ty-text-link, var(--ad-palette));
+}
+.ai-ad-inline[data-platform="gemini"] {
+  --ad-host-accent: var(--gem-sys-color--primary, var(--ad-palette));
+}
+.ai-ad-inline[data-platform="yuanbao"] {
+  --ad-light-accent: #34755c;
+  --ad-dark-accent: #98cdb2;
+  --ad-host-accent: var(--brand-primary, var(--ad-palette));
+}
+.ai-ad-inline:is([data-platform="workbuddy"], [data-platform="copilot"]) {
+  --ad-light-accent: #3d65a5;
+  --ad-dark-accent: #9dbce9;
+  --ad-radius: 10px;
+}
+.ai-ad-inline[data-platform="claude"] {
+  --ad-light-accent: #996449;
+  --ad-dark-accent: #daa78a;
+}
+
+:where(.dark, .dark-mode, .dark-theme, [data-theme="dark" i], [theme-mode="dark" i],
+       [data-color-scheme="dark" i], [data-color-mode="dark" i]) .ai-ad-inline {
+  color-scheme: dark;
+}
+:where(.light, .light-mode, .light-theme, [data-theme="light" i], [theme-mode="light" i],
+       [data-color-scheme="light" i], [data-color-mode="light" i]) .ai-ad-inline {
+  color-scheme: light;
+}
+
+a.ai-ad-inline[data-ad-style="card"] {
+  box-sizing: border-box;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(29%, 104px);
+  align-items: center;
+  align-self: start;
+  justify-self: start;
+  grid-column: 1 / -1;
+  flex: 0 1 auto;
+  gap: 12px;
+  width: min(100%, 400px);
+  min-width: 0;
+  max-width: 100%;
+  min-height: 94px;
+  margin: 12px 0 1px;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid color-mix(in srgb, currentColor 15%, transparent) !important;
+  border-radius: var(--ad-radius);
+  background: linear-gradient(105deg,
+    color-mix(in srgb, currentColor 2%, transparent),
+    color-mix(in srgb, var(--ad-accent) 7%, transparent) 78%,
+    color-mix(in srgb, var(--ad-accent) 3%, transparent));
+  color: inherit !important;
+  font: inherit;
+  text-align: start;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+a.ai-ad-inline[data-ad-style="card"]:not(:has(.ai-ad-photo)) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ai-ad-inline .gemini-ad-body {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+  gap: 5px;
+  min-width: 0;
+  font-family: inherit;
+}
+.ai-ad-inline .ai-ad-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: color-mix(in srgb, currentColor 70%, transparent);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.ai-ad-inline .gemini-ad-badge,
+.ai-ad-inline .ai-ad-native-badge {
+  display: inline-block;
+  padding: 1px 4px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.ai-ad-inline .gemini-ad-title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.ai-ad-inline .ai-ad-detail {
+  max-width: 100%;
+  overflow: hidden;
+  color: color-mix(in srgb, currentColor 80%, transparent);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.ai-ad-inline .ai-ad-photo {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 76px;
+  overflow: hidden;
+  border-radius: max(5px, calc(var(--ad-radius) - 5px));
+  background-color: color-mix(in srgb, var(--ad-accent) 6%, transparent);
+  mask-image: linear-gradient(90deg, rgb(0 0 0 / .87), black 14%, black 91%, rgb(0 0 0 / .91));
+}
+.ai-ad-inline .ai-ad-photo :is(img, canvas) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: 100%;
+  max-height: 76px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  object-fit: contain;
+  transition: transform .2s ease;
+}
+@media (hover: hover) {
+  a.ai-ad-inline[data-ad-style="card"]:hover {
+    border-color: color-mix(in srgb, var(--ad-accent) 46%, transparent) !important;
+    background-color: color-mix(in srgb, var(--ad-accent) 4%, transparent);
+    box-shadow: 0 3px 11px color-mix(in srgb, currentColor 9%, transparent) !important;
+  }
+  .ai-ad-inline:hover .ai-ad-photo :is(img, canvas) { transform: scale(1.045); }
+}
+a.ai-ad-inline[data-ad-style="card"]:focus-visible,
+.ai-ad-inline .ai-ad-native-anchor:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ad-accent) 70%, currentColor);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  a.ai-ad-inline[data-ad-style="card"], .ai-ad-inline .ai-ad-photo :is(img, canvas) {
+    transition: none;
+  }
+  .ai-ad-inline:hover .ai-ad-photo :is(img, canvas) { transform: none; }
+}
+
+.ai-ad-inline.ai-ad-native-link {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  margin: .75em 0 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  overflow-wrap: anywhere;
+}
+.ai-ad-native-link[data-platform="doubao"] {
+  width: 100%;
+  grid-column: 1 / -1;
+}
+.ai-ad-native-link .ai-ad-native-anchor {
+  color: color-mix(in srgb, currentColor 40%, var(--ad-link-ink, var(--ad-accent)));
+  font-weight: 550;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
+.ai-ad-native-link .ai-ad-native-anchor:hover { text-decoration-thickness: 2px; }
+.ai-ad-native-link .ai-ad-native-badge {
+  margin-inline-start: .5em;
+  color: color-mix(in srgb, currentColor 73%, transparent);
+  vertical-align: .1em;
+}
+@media (forced-colors: active) {
+  a.ai-ad-inline[data-ad-style="card"] { border-color: ButtonText !important; }
+  .ai-ad-native-link .ai-ad-native-anchor { color: LinkText; }
+  a.ai-ad-inline[data-ad-style="card"]:focus-visible,
+  .ai-ad-native-link .ai-ad-native-anchor:focus-visible { outline-color: Highlight; }
+}

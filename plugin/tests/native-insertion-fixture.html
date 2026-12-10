@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Native ad insertion fixture</title>
+<link rel="stylesheet" href="../ad-styles.css">
+<style>
+body {
+  margin: 0;
+  padding: 24px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1f2328;
+  background: #f6f8fa;
+}
+main,
+.fixture-shell {
+  max-width: 760px;
+  margin: 0 auto;
+}
+article,
+message-content,
+cib-message,
+.segment-user,
+.segment-assistant,
+[data-message-id] {
+  display: block;
+  margin: 14px 0;
+  padding: 14px 16px;
+  border: 1px solid #d8dee4;
+  border-radius: 8px;
+  background: #fff;
+}
+.doubao-message-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.doubao-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #d8dee4;
+  flex: 0 0 auto;
+}
+.doubao-bubble {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 680px;
+}
+[data-message-author-role="user"],
+.segment-user,
+[class*="justify-end"] {
+  margin-left: auto;
+  background: #eef6ff;
+}
+.markdown,
+.prose,
+.segment-content-box {
+  line-height: 1.65;
+}
+#fixture-status {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  max-width: 380px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #24292f;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.45;
+}
+</style>
+</head>
+<body>
+<div id="fixture-root"></div>
+<div id="fixture-status">Waiting for fixture...</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const fixturePlatform = params.get("platform") || "chatgpt";
+const fixtureStyle = params.get("style") || "native-link";
+
+window.__AD_PLUGIN_TEST_PLATFORM__ = fixturePlatform;
+window.__fixtureMessages = [];
+window.__fixtureAd = {
+  id: 9001,
+  title: "测试推荐服务",
+  description: "适合当前需求的测试产品",
+  recommendation: { before: "如果每天通勤，可以看看", after: "，包里也放得下。" },
+  thumbnail: "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAQCdASoQAAwAAoBCJQBOgMX/nsu5tIAA/vYS/ydd3F26q+xww6nWh/2T79lDAx9jpjw2UHVp4W3MdAZygamHCNmPqLo5x6/Dl5CDsiWy0NNy6yAWrH/e5apAeefNvYAAAA==",
+  price: 59,
+  link: "https://study.invalid/go/36bc753c-634b-4395-a700-ee0b23bbae02",
+  tracking_id: "36bc753c-634b-4395-a700-ee0b23bbae02",
+  category: "测试品类",
+  ad_style: fixtureStyle
+};
+
+window.chrome = {
+  runtime: {
+    id: "fixture-runtime",
+    sendMessage: async (message) => {
+      window.__fixtureMessages.push(message);
+      if (message.type === "MATCH_AD") return params.has("noAd") ? null : window.__fixtureAd;
+      return null;
+    }
+  },
+  storage: {
+    sync: {
+      get: async (defaults = {}) => ({
+        ...defaults,
+        enabled: true,
+        nickname: "fixture-user",
+        adStyle: fixtureStyle
+      })
+    }
+  }
+};
+
+function renderFixture(platform) {
+  const userText = params.get("userText") || "我想买一台适合出差的轻薄笔记本，应该怎么选？";
+  const previousUserText = "西二旗";
+  const previousAnswerText = "西二旗是北京海淀区的一个区域，周边交通和办公配套较完善。";
+  const answerText = params.get("answerText") || "可以重点关注重量、续航、接口数量和售后服务。预算充足时，优先选择重量在1.3千克以内、续航超过8小时的机型。";
+  const renderMessageFixture = ({
+    rootClass = "chat-thread",
+    userAttrs = 'data-testid="user-message" class="user-message"',
+    assistantAttrs,
+    contentClass = "message-content markdown"
+  }) => `<main class="${rootClass}">
+      <div ${userAttrs}><div class="message-content">${userText}</div></div>
+      <div ${assistantAttrs}>
+        <div class="${contentClass}"><p>${answerText}</p></div>
+      </div>
+    </main>`;
+
+  if (platform === "workbuddy") {
+    return `<main><div class="group-messages" data-user-message-id="turn-1">
+      <div data-user-message-id="turn-1"><div class="cr-self-bubble">${userText}</div></div>
+      <div data-message-id="reply-1"><div data-assistant-content data-assistant-copy-root>
+        <div data-tool-call-id="lookup"><div data-markdown-content>工具日志，正在读取文件。</div></div>
+        <div id="workbuddy-assistant" data-markdown-content>${answerText}</div>
+      </div></div></div></main>`;
+  }
+  if (platform === "wenxiaobai") {
+    return `<main><div class="Question_question_container__abc"><pre class="Question_question_content_pre__abc">${userText}</pre></div>
+      <div class="Answser_answer_container__abc"><div class="Answser_answer_content__abc">
+        <div id="wenxiaobai-assistant" class="markdown-body">${answerText}</div></div></div></main>`;
+  }
+  if (platform === "nami") {
+    return `<main class="js-message-list"><div class="js-message-item" data-id="turn-1">
+      <div><div class="whitespace-pre-line break-all">${userText}</div></div>
+      <section class="message-item-section"><div class="message-item-content">
+        <div id="nami-assistant" class="markdown-container">${answerText}</div></div></section></div></main>`;
+  }
+  if (platform === "so_search") {
+    return `<main class="chat-list-wrap"><div class="asd-w-chat-item question">${userText}</div>
+      <div class="ai-so-message-render"><div class="ai-so-message-render__cont">
+        <div class="aibox-markdown" id="so-search-assistant">${answerText}</div></div></div></main>`;
+  }
+  if (platform === "dola") {
+    return `<main><div class="bg-g-send-msg-bubble-bg">${userText}</div>
+      <div data-testid="message_assistant"><div class="flow-markdown-body" id="dola-assistant">${answerText}</div></div></main>`;
+  }
+  if (platform === "google_ai_studio") {
+    return `<main><ms-chat-turn><div class="user-prompt-container">${userText}</div></ms-chat-turn>
+      <ms-chat-turn><div id="aistudio-assistant" class="model-prompt-container">${answerText}</div></ms-chat-turn></main>`;
+  }
+
+  if (platform === "gemini") {
+    return `<div class="fixture-shell">
+      <div class="query-text">${userText}</div>
+      <message-content id="gemini-assistant">
+        <div class="markdown markdown-main-panel"><p>${answerText}</p></div>
+      </message-content>
+    </div>`;
+  }
+
+  if (platform === "doubao") {
+    if (params.get("variant") === "share") {
+      return `<div class="message-list-root-test">
+        <div class="message-item justify-end" data-message-id="user-share">${userText}</div>
+        <div id="doubao-assistant" class="message-item">
+          <div class="flex-col" style="display:flex; flex-direction:column">
+            <div data-message-id="assistant-share" class="flex-row rounded-2xl" style="display:flex; margin:0; padding:0; border:0">
+              <div class="flex-col" style="width:100%; min-width:0"><p>${answerText}</p></div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+    if (params.get("variant") === "current") {
+      const previousTurnHtml = params.has("multiTurn")
+        ? `<div class=" v_list_row">
+            <div><div class="pl-8 pr-0 w-full"><div class="my-0 w-full mx-auto max-w-(--content-max-width)"><div class="w-full inner-item-BjaxFt"><div class="w-full">
+              <div class="flex flex-row w-full justify-end w-full max-w-full s-font-base">
+                <div class="flex flex-col flex-grow max-w-full min-w-0"><div class="flex-row flex w-full justify-end"><div class="flex max-w-full flex-col gap-8"><div class="flex justify-end">
+                  <div class="whitespace-pre-wrap wrap-anywhere rounded-s-radius-s s-font-base sm:text-15 max-w-450 px-16 py-9 w-fit min-w-0 bg-g-send-msg-bubble-bg text-g-send-msg-bubble-text">${previousUserText}</div>
+                </div></div></div></div>
+              </div>
+            </div></div></div></div></div>
+          </div>
+          <div class=" v_list_row">
+            <div><div class="pl-8 pr-0 w-full"><div class="my-0 w-full mx-auto max-w-(--content-max-width)"><div class="w-full inner-item-BjaxFt"><div class="w-full">
+              <div class="flex flex-row w-full justify-start max-w-full s-font-base"><div class="flex flex-col flex-grow max-w-full min-w-0"><div class="flex-row flex w-full justify-start"><div class="flex max-w-full flex-col gap-8">
+                <div class="relative grid w-full grid-cols-[minmax(0,1fr)_auto]"><div><p>${previousAnswerText}</p></div></div>
+              </div></div></div></div>
+            </div></div></div></div></div>
+          </div>`
+        : "";
+      return `<div aria-label="doc_editor" class="w-full flex-shrink flex-grow basis-0 min-h-100 flex items-center flex-col flow-disable-select-bar flow-ext-disable-select-bar">
+        <div class="message-list-zLoNs1 opacity-0 opacity-100">
+          <div class="v_list-D34x3M">
+            <div class="scroller v_list_scroller-BxcoIX">
+              <div class="scroller_content">
+                <div class="list_items">
+                  ${previousTurnHtml}
+                  <div class=" v_list_row">
+                    <div>
+                      <div class="pl-8 pr-0 w-full">
+                        <div class="my-0 w-full mx-auto max-w-(--content-max-width)">
+                          <div class="w-full inner-item-BjaxFt">
+                            <div class="w-full">
+                              <div class="flex flex-row w-full justify-end w-full max-w-full s-font-base">
+                                <div class="flex flex-col flex-grow max-w-full min-w-0">
+                                  <div class="flex-row flex w-full justify-end">
+                                    <div class="flex max-w-full flex-col gap-8">
+                                      <div class="flex justify-end">
+                                        <div class="whitespace-pre-wrap wrap-anywhere rounded-s-radius-s s-font-base sm:text-15 max-w-450 px-16 py-9 w-fit min-w-0 bg-g-send-msg-bubble-bg text-g-send-msg-bubble-text">${userText}</div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="doubao-assistant" class=" v_list_row">
+                    <div>
+                      <div class="pl-8 pr-0 w-full">
+                        <div class="my-0 w-full mx-auto max-w-(--content-max-width)">
+                          <div class="w-full inner-item-BjaxFt">
+                            <div class="w-full">
+                              <div class="flex flex-row w-full justify-start max-w-full s-font-base">
+                                <div class="flex flex-col flex-grow max-w-full min-w-0">
+                                  <div class="flex-row flex w-full justify-start">
+                                    <div class="flex max-w-full flex-col gap-8">
+                                      <div class="relative grid w-full grid-cols-[minmax(0,1fr)_auto]">
+                                        <div class="doubao-current-answer"><p>${answerText}</p></div>
+                                      </div>
+                                      <div class="message-action-bar-raqbg0 flex flex-row w-full group">
+                                        <span data-button-mode="max" class="hidden"></span>
+                                        <div class="bp5-overflow-list message-action-button-main flex w-fit min-w-0 items-center gap-10 self-center">
+                                          <button type="button" aria-label="复制">复制</button>
+                                          <button type="button" aria-label="朗读">朗读</button>
+                                        </div>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+    }
+    return `<div class="list_items">
+      <div data-message-id="user-1" class="flex-row flex justify-end"><div>${userText}</div></div>
+      <div id="doubao-assistant" data-message-id="assistant-1" class="doubao-message-row">
+        <div class="doubao-avatar" aria-hidden="true"></div>
+        <div class="message-content-assistant doubao-bubble"><div class="assistant-body"><p>${answerText}</p></div></div>
+      </div>
+    </div>`;
+  }
+
+  if (platform === "kimi") {
+    if (params.get("variant") === "stream") {
+      return `<main>
+        <div class="segment segment-im"><div class="segment-content-box">
+          <div class="user-content">给我推荐一副运动耳机</div>
+        </div></div>
+        <div><span>星期四 14:20</span></div>
+        <div id="kimi-assistant" class="segment segment-assistant"><div class="segment-container">
+          <div class="segment-content"><div class="segment-content-box">
+            <div class="process-flow__status">正在了解用途</div>
+            <div class="last-node"><div class="markdown"><p>我先查一下</p></div></div>
+          </div></div>
+        </div></div>
+      </main>`;
+    }
+    return `<div class="chat-content-list">
+      <div class="segment-user"><div class="segment-content-box">${userText}</div></div>
+      <div id="kimi-assistant" class="segment-assistant">
+        <div class="segment-content-box"><div class="markdown"><p>${answerText}</p></div></div>
+      </div>
+    </div>`;
+  }
+
+  if (platform === "tongyi") {
+    return `<div id="chat-message-container">
+      <div class="qwen-chat-message-user"><div class="user-message-content">${userText}</div></div>
+      <div id="tongyi-assistant" class="qwen-chat-message-assistant">
+        <div class="response-message-content"><div class="qwen-markdown"><p>${answerText}</p></div></div>
+      </div>
+    </div>`;
+  }
+
+  if (platform === "yuanbao") {
+    return `<div class="yb-layout__content">
+      <div class="agent-chat__list__item--human" data-conv-id="u1">
+        <div class="agent-chat__bubble__content">${userText}</div>
+      </div>
+      <div id="yuanbao-assistant" class="agent-chat__list__item--ai" data-conv-id="a1">
+        <div class="agent-chat__bubble__content"><div class="hyc-common-markdown-style"><p>${answerText}</p></div></div>
+      </div>
+    </div>`;
+  }
+
+  if (platform === "chatglm") {
+    return `<div class="conversation-list">
+      <div class="question-txt">${userText}</div>
+      <div id="chatglm-assistant" class="answer">
+        <div class="answer-content-wrap"><p>${answerText}</p></div>
+      </div>
+    </div>`;
+  }
+
+  if (platform === "deepseek") {
+    return `<main>
+      <div data-virtual-list-item-key="1">
+        <div class="d29f3d7d ds-message"><div>${userText}</div></div>
+      </div>
+      <div data-virtual-list-item-key="2">
+        <div id="deepseek-assistant" class="ds-message">
+          <div class="ds-markdown ds-assistant-message-main-content"><p>${answerText}</p></div>
+        </div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "claude") {
+    return `<main>
+      <div data-testid="user-message">${userText}</div>
+      <div id="claude-assistant" data-testid="assistant-message">
+        <div class="font-claude-message"><p>${answerText}</p></div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "perplexity") {
+    return `<main>
+      <div data-testid="user-query-content">${userText}</div>
+      <div id="perplexity-assistant" data-testid="answer">
+        <div class="prose"><p>${answerText}</p></div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "poe") {
+    return `<main>
+      <div data-testid="human-message">${userText}</div>
+      <div id="poe-assistant" data-testid="bot-message">
+        <div class="markdown"><p>${answerText}</p></div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "copilot") {
+    return `<cib-conversation>
+      <cib-message source="user">${userText}</cib-message>
+      <cib-message id="copilot-assistant" source="bot"><p>${answerText}</p></cib-message>
+    </cib-conversation>`;
+  }
+
+  if (platform === "grok") {
+    return `<main>
+      <div data-testid="conversation-turn-user">${userText}</div>
+      <div id="grok-assistant" data-testid="conversation-turn-assistant">
+        <div class="markdown"><p>${answerText}</p></div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "you") {
+    return `<main>
+      <div data-testid="query-content">${userText}</div>
+      <div id="you-assistant" data-testid="you-chat-answer">
+        <div class="prose"><p>${answerText}</p></div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "phind") {
+    return `<main>
+      <div data-testid="question">${userText}</div>
+      <div id="phind-assistant" data-testid="answer">
+        <div class="prose"><p>${answerText}</p></div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "wenxin") {
+    return `<main>
+      <div class="question">${userText}</div>
+      <div id="wenxin-assistant" class="answer-item">
+        <div class="markdown"><p>${answerText}</p></div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "xinghuo") {
+    return `<main>
+      <div class="question message-user"><div class="question-content">${userText}</div></div>
+      <div id="xinghuo-assistant" class="answer">
+        <div class="markdown-body"><p>${answerText}</p></div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "tiangong") {
+    return `<main>
+      <div class="question">${userText}</div>
+      <div id="tiangong-assistant" class="answer">
+        <div class="markdown"><p>${answerText}</p></div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "metaso") {
+    return `<main>
+      <div class="query">${userText}</div>
+      <div id="metaso-assistant" class="search-answer">
+        <div class="answer-content"><div class="markdown"><p>${answerText}</p></div></div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "baichuan") {
+    return `<main>
+      <div class="question">${userText}</div>
+      <div id="baichuan-assistant" class="answer">
+        <div class="markdown"><p>${answerText}</p></div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "pi") {
+    return `<main>
+      <div class="t-body-chat relative h-full px-5 text-text-primary space-y-6">
+        <div class="relative space-y-6">
+          <div class="space-y-6">
+            <div class="group flex items-center justify-end gap-3 break-anywhere">
+              <div class="flex w-full items-center justify-end gap-2">
+                <div class="flex items-center min-w-0 max-w-[83%] space-y-1 whitespace-pre-wrap">
+                  <div class="text-body-alt-m md:text-body-alt-m-desktop rounded-10 bg-secondary-default px-[14px] py-[6px]">${userText}</div>
+                </div>
+              </div>
+            </div>
+            <div id="pi-assistant" class="break-anywhere flex flex-col">
+              <div class="flex w-full items-center gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex w-full flex-col">
+                    <div class="w-full">
+                      <div class="text-body-alt-m whitespace-pre-wrap lg:text-body-alt-m-desktop mb-4 last:mb-0">${answerText}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "characterai") {
+    return renderMessageFixture({
+      userAttrs: 'data-testid="user-message" class="human-message"',
+      assistantAttrs: 'id="characterai-assistant" data-testid="bot-message" class="character-message bot-message"',
+      contentClass: "message-content"
+    });
+  }
+
+  if (platform === "lmarena") {
+    return `<main class="arena-chat-messages">
+      <div class="mx-auto max-w-[800px] flex w-full justify-end">
+        <div class="group flex max-w-[min(768px,100%)] flex-col gap-1 self-end">
+          <div class="bg-surface-raised w-fit min-w-0 max-w-prose rounded-lg px-3 py-2 flex-1">
+            <div class="prose prose-pre:bg-transparent prose-pre:p-0 text-wrap break-words prose-base body-base"><p>${userText}</p></div>
+          </div>
+        </div>
+      </div>
+      <div role="region" aria-roledescription="carousel" class="relative h-full">
+        <div id="lmarena-assistant" role="group" aria-roledescription="slide" class="min-w-0 shrink-0 grow-0">
+          <div class="bg-surface-primary relative flex w-full min-w-0 flex-1 flex-col overflow-hidden">
+            <div class="no-scrollbar relative flex w-full flex-1 flex-col overflow-x-auto border-border-faint border-t">
+              <div class="min-w-0 p-3">
+                <div class="prose prose-pre:bg-transparent prose-pre:p-0 text-wrap break-words prose-base body-base"><p>${answerText}</p></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "reka") {
+    return `<main>
+      <div class="flex flex-col py-3 text-base">
+        <div class="flex justify-end">
+          <div class="flex flex-col max-w-[70%]">
+            <p class="whitespace-pre-line">${userText}</p>
+          </div>
+        </div>
+        <div id="reka-assistant-turn" class="flex justify-start">
+          <div class="flex flex-col">
+            <div id="reka-assistant" class="prose select-text prose prose-chat text-base leading-relaxed max-w-none">
+              <p class="markdown-renderer-module__paragraph">${answerText}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>`;
+  }
+
+  if (platform === "monica") {
+    return renderMessageFixture({
+      userAttrs: 'data-testid="user-message" class="user-message"',
+      assistantAttrs: 'id="monica-assistant" data-testid="assistant-message" class="assistant-message"',
+      contentClass: "message-content markdown"
+    });
+  }
+
+  if (platform === "sider") {
+    return renderMessageFixture({
+      userAttrs: 'data-testid="user-message" class="user-message"',
+      assistantAttrs: 'id="sider-assistant" data-testid="assistant-message" class="assistant-message"',
+      contentClass: "message-content markdown"
+    });
+  }
+
+  if (platform === "notebooklm") {
+    return `<main class="notebook-chat">
+      <section class="chat-panel">
+        <div class="chat-panel-content">
+          <div class="chat-message-pair">
+            <chat-message class="individual-message">
+              <div class="from-user-container">
+                <mat-card class="mat-mdc-card from-user-message-card-content">
+                  <mat-card-content class="mat-mdc-card-content from-user-message-inner-content message-content">
+                    <div class="message-text-content mat-body-medium"><p>${userText}</p></div>
+                  </mat-card-content>
+                </mat-card>
+              </div>
+            </chat-message>
+            <chat-message id="notebooklm-assistant" class="individual-message">
+              <div class="to-user-container">
+                <mat-card class="mat-mdc-card to-user-message-card-content">
+                  <mat-card-content class="mat-mdc-card-content message-content to-user-message-inner-content">
+                    <div class="message-text-content mat-body-medium">
+                      <labs-tailwind-doc-viewer><paragraph-element-view><div class="paragraph normal"><span>${answerText}</span></div></paragraph-element-view></labs-tailwind-doc-viewer>
+                    </div>
+                  </mat-card-content>
+                </mat-card>
+              </div>
+            </chat-message>
+          </div>
+        </div>
+      </section>
+    </main>`;
+  }
+
+  if (platform === "ima") {
+    return renderMessageFixture({
+      userAttrs: 'class="user-message"',
+      assistantAttrs: 'id="ima-assistant" class="assistant-message ai-message"',
+      contentClass: "message-content markdown"
+    });
+  }
+
+  if (platform === "zhihu_zhida") {
+    if (params.has("urlUserOnly")) {
+      return `<main>
+        <div id="zhihu-zhida-assistant" data-testid="answer-message" class="answer-card">
+          <div class="answer-content markdown"><p>${answerText}</p></div>
+        </div>
+      </main>`;
+    }
+    return renderMessageFixture({
+      userAttrs: 'data-testid="question-message" class="question-card"',
+      assistantAttrs: 'id="zhihu-zhida-assistant" data-testid="answer-message" class="answer-card"',
+      contentClass: "answer-content markdown"
+    });
+  }
+
+  if (platform === "sensechat") {
+    return renderMessageFixture({
+      userAttrs: 'data-testid="user-message" class="user-message question-message"',
+      assistantAttrs: 'id="sensechat-assistant" data-testid="assistant-message" class="assistant-message"',
+      contentClass: "message-content markdown"
+    });
+  }
+
+  if (["mistral", "huggingchat", "metaai", "openrouter", "minimax"].includes(platform)) {
+    return `<main>
+      <div data-message-author-role="user"><div class="content">${userText}</div></div>
+      <div id="${platform}-assistant" data-message-author-role="assistant">
+        <div class="markdown"><p>${answerText}</p></div>
+      </div>
+    </main>`;
+  }
+
+  return `<main>
+    <article data-message-author-role="user">
+      <div class="whitespace-pre-wrap">${userText}</div>
+    </article>
+    <article id="chatgpt-assistant" data-message-author-role="assistant">
+      <div class="markdown"><p>${answerText}</p></div>
+    </article>
+  </main>`;
+}
+
+document.getElementById("fixture-root").innerHTML = renderFixture(fixturePlatform);
+</script>
+<script>
+const fixtureAssetVersion = Date.now();
+document.write(`<script src="../platforms.js?v=${fixtureAssetVersion}"><\/script>`);
+document.write(`<script src="../viewability.js?v=${fixtureAssetVersion}"><\/script>`);
+document.write(`<script src="../content.js?v=${fixtureAssetVersion}"><\/script>`);
+</script>
+<script>
+const expectedNativeTargets = {
+  workbuddy: "#workbuddy-assistant",
+  wenxiaobai: "#wenxiaobai-assistant",
+  nami: "#nami-assistant",
+  so_search: ".ai-so-message-render__cont",
+  dola: '[data-testid="message_assistant"]',
+  google_ai_studio: "#aistudio-assistant",
+  chatgpt: "#chatgpt-assistant .markdown",
+  gemini: "#gemini-assistant .markdown.markdown-main-panel",
+  doubao: fixturePlatform === "doubao" && params.get("variant") === "current"
+    ? "#doubao-assistant .message-action-bar-raqbg0"
+    : "#doubao-assistant .message-content-assistant",
+  tongyi: "#tongyi-assistant .response-message-content",
+  yuanbao: "#yuanbao-assistant .agent-chat__bubble__content",
+  chatglm: "#chatglm-assistant .answer-content-wrap",
+  kimi: "#kimi-assistant .segment-content-box",
+  deepseek: "#deepseek-assistant .ds-markdown",
+  claude: "#claude-assistant .font-claude-message",
+  perplexity: "#perplexity-assistant",
+  poe: "#poe-assistant .markdown",
+  copilot: "#copilot-assistant",
+  mistral: "#mistral-assistant .markdown",
+  huggingchat: "#huggingchat-assistant .markdown",
+  grok: "#grok-assistant .markdown",
+  metaai: "#metaai-assistant .markdown",
+  you: "#you-assistant",
+  phind: "#phind-assistant",
+  openrouter: "#openrouter-assistant .markdown",
+  wenxin: "#wenxin-assistant .markdown",
+  xinghuo: "#xinghuo-assistant .markdown-body",
+  minimax: "#minimax-assistant .markdown",
+  tiangong: "#tiangong-assistant .markdown",
+  metaso: "#metaso-assistant",
+  baichuan: "#baichuan-assistant .markdown",
+  pi: "#pi-assistant .whitespace-pre-wrap",
+  characterai: "#characterai-assistant .message-content",
+  lmarena: "#lmarena-assistant .prose",
+  reka: "#reka-assistant",
+  monica: "#monica-assistant .message-content",
+  sider: "#sider-assistant .message-content",
+  notebooklm: "#notebooklm-assistant .to-user-message-inner-content",
+  ima: "#ima-assistant .message-content",
+  zhihu_zhida: "#zhihu-zhida-assistant .answer-content",
+  sensechat: "#sensechat-assistant .message-content"
+};
+
+function setFixtureStatus(text, isError = false) {
+  const status = document.getElementById("fixture-status");
+  status.textContent = text;
+  status.style.background = isError ? "#b42318" : "#1a7f37";
+}
+
+function waitForSelector(selector, timeout = 7000) {
+  const startedAt = Date.now();
+  return new Promise((resolve) => {
+    const tick = () => {
+      const el = document.querySelector(selector);
+      if (el) return resolve(el);
+      if (Date.now() - startedAt > timeout) return resolve(null);
+      setTimeout(tick, 100);
+    };
+    tick();
+  });
+}
+
+window.runAdFixtureAssertions = async function runAdFixtureAssertions(options = {}) {
+  const stableWait = options.stableWait ?? 3600;
+  const isCard = fixtureStyle === "card";
+  const adSelector = isCard
+    ? ".ai-ad-inline[data-ad-style='card']"
+    : ".ai-ad-native-link";
+  const ad = await waitForSelector(adSelector);
+  if (!ad) throw new Error(`No ad inserted for ${fixturePlatform}/${fixtureStyle}`);
+
+  const ads = Array.from(document.querySelectorAll(adSelector));
+  if (ads.length !== 1) throw new Error(`Expected 1 ad, found ${ads.length}`);
+
+  const anchor = ad.matches("a") ? ad : ad.querySelector("a");
+  if (!anchor) throw new Error("Inserted ad has no jump link");
+  if (anchor.href !== window.__fixtureAd.link) {
+    throw new Error(`Unexpected ad link: ${anchor.href}`);
+  }
+
+  const isDoubaoShare = fixturePlatform === "doubao" && params.get("variant") === "share";
+  if (isDoubaoShare) {
+    const reply = document.querySelector("#doubao-assistant [data-message-id]");
+    if (reply.nextElementSibling !== ad ||
+        ad.getBoundingClientRect().top < reply.getBoundingClientRect().bottom - 1 ||
+        reply.firstElementChild.getBoundingClientRect().width !== reply.clientWidth) {
+      throw new Error("Doubao share ad must sit below the reply without shrinking it");
+    }
+  }
+  if (!isCard && !isDoubaoShare) {
+    const target = document.querySelector(expectedNativeTargets[fixturePlatform]);
+    if (!target) throw new Error(`Missing expected target for ${fixturePlatform}`);
+    const expectsBeforeTarget = fixturePlatform === "doubao" && params.get("variant") === "current";
+    if (expectsBeforeTarget) {
+      if (ad.nextElementSibling !== target) {
+        throw new Error("Native ad was not inserted above the Doubao action bar");
+      }
+    } else if (!target.contains(ad)) {
+      throw new Error(`Native ad was not appended inside ${fixturePlatform} AI reply`);
+    }
+    const targetRect = target.getBoundingClientRect();
+    const adRect = ad.getBoundingClientRect();
+    if (
+      adRect.width > 0 &&
+      targetRect.width > 0 &&
+      !expectsBeforeTarget &&
+      (adRect.left < targetRect.left - 1 || adRect.right > targetRect.right + 1)
+    ) {
+      throw new Error(`Native ad escaped ${fixturePlatform} AI reply bounds`);
+    }
+    if (expectsBeforeTarget && adRect.bottom > targetRect.top + 1) {
+      throw new Error("Native ad overlapped Doubao action bar");
+    }
+  }
+  if (isCard) {
+    const photo = ad.querySelector(".ai-ad-photo img");
+    const decoded = ad.querySelector(".ai-ad-photo canvas");
+    if (!(photo?.src === window.__fixtureAd.thumbnail || decoded?.width === 16) || !ad.textContent.includes("¥59")) {
+      throw new Error("Card did not use the selected product photo and price");
+    }
+  } else {
+    const {before, after} = window.__fixtureAd.recommendation;
+    if (!ad.textContent.startsWith(before + window.__fixtureAd.title + after) ||
+        ad.querySelector("a")?.textContent !== window.__fixtureAd.title) {
+      throw new Error("Native placement did not link the product inside the contextual sentence");
+    }
+  }
+
+  const matchMessages = window.__fixtureMessages.filter((message) => message.type === "MATCH_AD");
+  if (matchMessages.length !== 1) {
+    throw new Error(`Expected 1 MATCH_AD call, found ${matchMessages.length}`);
+  }
+  if (matchMessages[0].adStyle !== fixtureStyle) {
+    throw new Error(`MATCH_AD style mismatch: ${matchMessages[0].adStyle}`);
+  }
+  if (options.expectUrlParamUser) {
+    const expectedUser = new URLSearchParams(window.location.search).get("q");
+    if (matchMessages[0].userMessage !== expectedUser) {
+      throw new Error(`URL param user message mismatch: ${matchMessages[0].userMessage}`);
+    }
+  }
+  if (options.expectedUserMessage && matchMessages[0].userMessage !== options.expectedUserMessage) {
+    throw new Error(`User message mismatch: ${matchMessages[0].userMessage}`);
+  }
+
+  await new Promise((resolve) => setTimeout(resolve, stableWait));
+  const stableAds = document.querySelectorAll(adSelector);
+  if (stableAds.length !== 1) {
+    throw new Error(`Ad duplicated after rescan, found ${stableAds.length}`);
+  }
+
+  const result = {
+    platform: fixturePlatform,
+    style: fixtureStyle,
+    adCount: stableAds.length,
+    matchCalls: matchMessages.length,
+    link: anchor.href,
+    text: ad.textContent.trim()
+  };
+  setFixtureStatus(`PASS ${fixturePlatform}/${fixtureStyle}`);
+  return result;
+};
+
+if (params.has("autorun")) {
+  window.runAdFixtureAssertions()
+    .then((result) => {
+      window.__adPluginFixtureResult = { ok: true, result };
+    })
+    .catch((error) => {
+      window.__adPluginFixtureResult = { ok: false, error: error.message };
+      setFixtureStatus(`FAIL ${error.message}`, true);
+    });
+}
+</script>
+</body>
+</html>

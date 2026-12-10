@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>有点东西 · 对话选品插件</title>
+  <link rel="icon" href="/shop/brand-mark.svg">
+  <style>
+    :root { color-scheme: light; font: 16px/1.65 system-ui, sans-serif; color: #162d26; background: #f5f3ed; }
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; max-width: 900px; padding: 36px clamp(20px, 6vw, 60px) 64px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 22px; border-bottom: 1px solid #cbd4ca; }
+    header img { display: block; width: 134px; height: auto; }
+    a { color: inherit; text-underline-offset: 4px; }
+    main { padding-block: clamp(36px, 7vw, 76px); }
+    h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 4.3rem); line-height: 1.14; letter-spacing: -.04em; }
+    h2 { margin: 0 0 .75em; font-size: 1.15rem; }
+    p { max-width: 38em; margin: 1em 0; }
+    .download { display: inline-block; background: #213d32; color: white; text-decoration: none; border-radius: 8px; padding: .7em 1.35em; margin-top: .6em; font-weight: 650; }
+    .download:hover { background: #355640; }
+    section { border-top: 1px solid #cbd4ca; margin-top: 2.6em; padding-top: 1.35em; }
+    ol { margin: 0; padding-left: 1.5em; }
+    li + li { margin-top: .4em; }
+    code { font-size: .95em; overflow-wrap: anywhere; }
+    details { margin-top: 1.5em; color: #385047; }
+    summary { cursor: pointer; width: fit-content; }
+  </style>
+</head>
+<body>
+  <header><img src="/shop/brand-wordmark.svg" width="212" height="54" alt="有点东西"><a href="/shop/">逛商城</a></header>
+  <main>
+    <h1>对话选品插件</h1>
+    <p>在 AI 对话里看到相关商品，点开广告即可查看价格、图片和规格。</p>
+    <a class="download" href="/download/plugin.zip" download>下载浏览器插件</a>
+    <section>
+      <h2>安装到 Chrome 或 Edge</h2>
+      <ol>
+        <li>解压插件，保留包含 <code>manifest.json</code> 的文件夹。</li>
+        <li>打开 <code>chrome://extensions</code> 或 <code>edge://extensions</code>，启用开发者模式，点击「加载已解压的扩展程序」。</li>
+        <li>选中该文件夹，点击插件图标登录，然后打开支持的 AI 对话页面。</li>
+      </ol>
+      <details><summary>查看数据使用说明</summary><p>插件将当前轮次的对话片段、平台、页面地址与昵称发送到所安装版本的推荐后端。需要模型辅助选品时，相关片段和候选商品会发送到配置的模型服务。对应后端保存研究账号资料，记录广告曝光、点击，以及由广告带来的商品浏览、加购和下单。</p></details>
+    </section>
+  </main>
+</body>
+</html>

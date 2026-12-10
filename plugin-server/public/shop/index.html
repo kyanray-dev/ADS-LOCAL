@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f7f6f2" />
+  <meta name="referrer" content="no-referrer" />
+  <title>有点东西</title>
+  <link rel="icon" type="image/svg+xml" href="/shop/brand-mark.svg" />
+  <link rel="license" href="/shop/image-credits.html" />
+  <link rel="stylesheet" href="/shop/fonts/fonts.css" />
+  <link rel="stylesheet" href="/shop/shop.css?v=c571191a79d3" />
+  <link rel="stylesheet" href="/shop/catalog.css?v=e98710ebd9ae" />
+  <link rel="stylesheet" href="/shop/detail.css?v=38c5870e6c43" />
+  <script src="/shop/shop-services.js?v=6ee2a3d80ef7" defer></script>
+  <script src="/shop/shop-feedback.js?v=7a52d178e2aa" defer></script>
+  <script src="/shop/data/734db770790f4887/bootstrap.js" defer></script>
+  <script src="/shop/shop.js?v=f6cf7d102180" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到商品内容</a>
+  <svg class="symbol-bank" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.7"/><path d="m15.4 15.4 5 5"/></symbol>
+    <symbol id="bag" viewBox="0 0 24 24"><path d="M4.5 8h15l1 13H3.5l1-13Z"/><path d="M8.5 9V6a3.5 3.5 0 0 1 7 0v3"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5"/></symbol>
+  </svg>
+  <header class="header">
+    <div class="header-inner frame">
+      <a href="/shop/" data-route class="brand" aria-label="有点东西首页">
+        <img class="brand-mark" src="/shop/brand-mark.svg" width="33" height="33" alt="" />
+        <img class="brand-wordmark" src="/shop/brand-wordmark.svg" width="212" height="54" alt="有点东西" />
+      </a>
+      <div class="shop-search">
+        <form id="search-form" role="search" action="/shop/" method="get">
+          <label for="search-input" class="sr-only">搜索商品、品牌或型号</label>
+          <input id="search-input" type="search" name="q" placeholder="搜索" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="suggestions" autocomplete="off" enterkeyhint="search" maxlength="80"/>
+          <button type="submit" class="search-submit" aria-label="搜索"><svg aria-hidden="true"><use href="#search"/></svg></button>
+        </form>
+        <div class="search-panel" hidden>
+          <div id="suggestions" role="listbox" aria-label="商品建议"></div>
+          <div id="search-status" class="sr-only" role="status"></div>
+        </div>
+      </div>
+      <button type="button" class="header-bag" data-action="bag" aria-label="打开购物袋" aria-haspopup="dialog">
+        <svg aria-hidden="true"><use href="#bag"/></svg><span>购物袋</span><b id="bag-count" aria-hidden="true">0</b>
+      </button>
+    </div>
+    <div class="channel-bar">
+      <nav class="main-nav frame" aria-label="选购频道">
+        <details class="category-nav" id="category-nav">
+          <summary aria-label="商品分类" aria-controls="category-menu"><svg aria-hidden="true"><use href="#menu"/></svg>分类</summary>
+          <div class="category-menu" id="category-menu">
+            <div class="category-fallback">
+              <a href="/shop/?category=%E6%89%8B%E6%9C%BA%E6%95%B0%E7%A0%81#catalog" data-route>手机数码</a>
+              <a href="/shop/?category=%E7%94%B5%E8%84%91%E5%8A%9E%E5%85%AC#catalog" data-route>电脑办公</a>
+              <a href="/shop/?category=%E5%AE%B6%E7%94%A8%E7%94%B5%E5%99%A8#catalog" data-route>家用电器</a>
+              <a href="/shop/?category=%E5%AE%B6%E5%B1%85%E6%97%A5%E7%94%A8#catalog" data-route>家居日用</a>
+              <a href="/shop/?category=%E5%AE%B6%E5%85%B7%E7%81%AF%E9%A5%B0#catalog" data-route>家具灯饰</a>
+              <a href="/shop/?category=%E5%8E%A8%E5%85%B7%E9%A4%90%E5%85%B7#catalog" data-route>厨具餐具</a>
+              <a href="/shop/?category=%E9%A3%9F%E5%93%81%E9%A5%AE%E6%96%99#catalog" data-route>食品饮料</a>
+              <a href="/shop/?category=%E5%93%81%E7%89%8C%E4%BC%9A%E5%91%98#catalog" data-route>品牌会员</a>
+              <a href="/shop/?category=%E6%95%B0%E5%AD%97%E6%9C%8D%E5%8A%A1#catalog" data-route>数字服务</a>
+              <a href="/shop/?category=%E6%9C%8D%E9%A5%B0%E9%9E%8B%E9%9D%B4#catalog" data-route>服饰鞋靴</a>
+              <a href="/shop/?category=%E7%AE%B1%E5%8C%85%E7%9A%AE%E5%85%B7#catalog" data-route>箱包皮具</a>
+              <a href="/shop/?category=%E7%8F%A0%E5%AE%9D%E9%85%8D%E9%A5%B0#catalog" data-route>珠宝配饰</a>
+              <a href="/shop/?category=%E7%BE%8E%E5%A6%86%E4%B8%AA%E6%8A%A4#catalog" data-route>美妆个护</a>
+              <a href="/shop/?category=%E6%AF%8D%E5%A9%B4%E7%8E%A9%E5%85%B7#catalog" data-route>母婴玩具</a>
+              <a href="/shop/?category=%E8%BF%90%E5%8A%A8%E6%88%B7%E5%A4%96#catalog" data-route>运动户外</a>
+              <a href="/shop/?category=%E5%AE%A0%E7%89%A9%E7%94%9F%E6%B4%BB#catalog" data-route>宠物生活</a>
+              <a href="/shop/?category=%E5%9B%AD%E8%89%BA%E8%8A%B1%E5%8D%89#catalog" data-route>园艺花卉</a>
+              <a href="/shop/?category=%E4%BA%94%E9%87%91%E5%BB%BA%E6%9D%90#catalog" data-route>五金建材</a>
+              <a href="/shop/?category=%E6%B1%BD%E8%BD%A6%E7%94%A8%E5%93%81#catalog" data-route>汽车用品</a>
+              <a href="/shop/?category=%E5%9B%BE%E4%B9%A6%E9%98%85%E8%AF%BB#catalog" data-route>图书阅读</a>
+              <a href="/shop/?category=%E8%89%BA%E6%9C%AF%E8%A3%85%E9%A5%B0#catalog" data-route>艺术装饰</a>
+              <a href="/shop/?category=%E4%B9%90%E5%99%A8%E6%96%87%E5%A8%B1#catalog" data-route>乐器文娱</a>
+            </div>
+          </div>
+        </details>
+        <div class="channel-links">
+          <a href="/shop/#catalog" data-route>全部商品</a>
+          <a href="/shop/?edition=market#catalog" data-route data-newest>新品</a>
+          <a href="/shop/?category=食品饮料#catalog" data-route>食品饮料</a>
+          <a href="/shop/?category=品牌会员#catalog" data-route>品牌会员</a>
+          <a href="/shop/?category=数字服务#catalog" data-route>数字工具</a>
+          <a href="/shop/?category=手机数码#catalog" data-route>手机数码</a>
+          <a href="/shop/?category=家居日用#catalog" data-route>家居日用</a>
+          <a href="/shop/?category=服饰鞋靴#catalog" data-route>服饰鞋靴</a>
+          <a href="/shop/?category=图书阅读#catalog" data-route>图书阅读</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" aria-busy="true"><div class="loading frame">正在加载商品…</div></main>
+  <footer class="site-footer">
+    <div class="footer-inner frame">
+      <a class="brand" href="/shop/" data-route aria-label="有点东西首页"><img class="brand-mark" src="/shop/brand-mark.svg" width="33" height="33" alt="" /><span class="brand-name">有点东西</span></a>
+      <a href="/shop/#catalog" data-route>全部商品</a>
+    </div>
+  </footer>
+  <dialog id="bag-dialog" aria-labelledby="bag-heading">
+    <div class="drawer-shell"><div class="dialog-head"><h2 id="bag-heading">购物袋</h2><button type="button" data-action="close" class="icon-button" aria-label="关闭购物袋"><svg aria-hidden="true"><use href="#close"/></svg></button></div><div id="bag-body"></div></div>
+  </dialog>
+  <div class="toast" id="notice" role="status" aria-live="polite"></div>
+  <noscript>请启用 JavaScript 以浏览商品和使用购物袋。</noscript>
+</body>
+</html>

@@ -1,0 +1,1 @@
+window.CoastfieldData.receive("734db770790f4887","channel-183",{"first":[3066437934313],"total":1,"rows":[[3066437934313,"The Imitation of Christ",11.1,"images/discovery/books/f78026ce9c95a95.webp","思想与文化","图书阅读","discovery",null,null,null,null,57,null,""]]});

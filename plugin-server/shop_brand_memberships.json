@@ -1,0 +1,602 @@
+[
+  {
+    "id": 52101,
+    "model": "YD-VIP-01",
+    "department": "数字服务",
+    "collection": "影视会员",
+    "category": "影视会员-爱奇艺",
+    "brand": "爱奇艺",
+    "title": "爱奇艺 黄金 VIP 会员",
+    "nameEn": "iQIYI Gold VIP",
+    "description": "在手机、电脑等支持设备观看爱奇艺黄金会员片库里的剧集、电影和综艺。",
+    "story": "在手机、电脑等支持设备观看爱奇艺黄金会员片库里的剧集、电影和综艺。 订单对应一个月的会员服务。",
+    "features": [
+      "爱奇艺黄金会员片库",
+      "按影片标识查看观影权益"
+    ],
+    "specs": {
+      "服务品牌": "爱奇艺",
+      "会员档位": "黄金 VIP 会员",
+      "会员权益": "爱奇艺黄金会员片库、按影片标识查看观影权益",
+      "会员时长": "1 个月"
+    },
+    "includes": "爱奇艺黄金会员片库、按影片标识查看观影权益",
+    "price": null,
+    "deliveryType": "official",
+    "official": {
+      "brand": "爱奇艺",
+      "url": "https://www.iqiyi.com/vip",
+      "source": "https://www.iqiyi.com/vip",
+      "aliases": [
+        "爱奇艺",
+        "iqiyi",
+        "爱奇艺视频"
+      ],
+      "planAliases": [
+        "黄金",
+        "黄金VIP",
+        "黄金会员"
+      ],
+      "durationsDays": [
+        30
+      ],
+      "priceFen": 2500,
+      "priceSource": "https://apps.apple.com/cn/app/id393765873",
+      "priceLabel": "App Store 连续包月价"
+    },
+    "image": "/shop/images/memberships/iqiyi-gold.webp",
+    "keywords": [
+      "爱奇艺 黄金 VIP 会员",
+      "爱奇艺",
+      "iqiyi",
+      "爱奇艺视频",
+      "黄金",
+      "黄金VIP",
+      "黄金会员",
+      "爱奇艺会员",
+      "爱奇艺会员充值",
+      "爱奇艺续费",
+      "影视会员"
+    ]
+  },
+  {
+    "id": 52102,
+    "model": "YD-VIP-02",
+    "department": "数字服务",
+    "collection": "影视会员",
+    "category": "影视会员-哔哩哔哩",
+    "brand": "哔哩哔哩",
+    "title": "哔哩哔哩 大会员",
+    "nameEn": "bilibili Premium",
+    "description": "在 B 站观看带大会员标识的番剧、影视与纪录片，并使用片源支持的高清画质。",
+    "story": "在 B 站观看带大会员标识的番剧、影视与纪录片，并使用片源支持的高清画质。 订单对应一个月的会员服务。",
+    "features": [
+      "番剧与影视会员内容",
+      "支持片源的高清播放"
+    ],
+    "specs": {
+      "服务品牌": "哔哩哔哩",
+      "会员档位": "大会员",
+      "会员权益": "番剧与影视会员内容、支持片源的高清播放",
+      "会员时长": "1 个月"
+    },
+    "includes": "番剧与影视会员内容、支持片源的高清播放",
+    "price": null,
+    "deliveryType": "official",
+    "official": {
+      "brand": "哔哩哔哩",
+      "url": "https://account.bilibili.com/big",
+      "source": "https://www.bilibili.com/html/big_protocol.html",
+      "aliases": [
+        "哔哩哔哩",
+        "哔哩",
+        "bilibili",
+        "B站"
+      ],
+      "planAliases": [
+        "大会员",
+        "年度大会员"
+      ],
+      "durationsDays": [
+        30
+      ],
+      "priceFen": 2500,
+      "priceSource": "https://apps.apple.com/cn/app/id1204090346",
+      "priceLabel": "App Store 月卡价"
+    },
+    "image": "/shop/images/memberships/bilibili-premium.webp",
+    "keywords": [
+      "哔哩哔哩 大会员",
+      "哔哩哔哩",
+      "哔哩",
+      "bilibili",
+      "B站",
+      "大会员",
+      "年度大会员",
+      "哔哩哔哩会员",
+      "哔哩哔哩会员充值",
+      "哔哩哔哩续费",
+      "影视会员"
+    ]
+  },
+  {
+    "id": 52103,
+    "model": "YD-VIP-03",
+    "department": "数字服务",
+    "collection": "影视会员",
+    "category": "影视会员-腾讯视频",
+    "brand": "腾讯视频",
+    "title": "腾讯视频 VIP 会员",
+    "nameEn": "Tencent Video VIP",
+    "description": "在腾讯视频观看标注 VIP 的剧集、电影、动漫和综艺。",
+    "story": "在腾讯视频观看标注 VIP 的剧集、电影、动漫和综艺。 订单对应一个月的会员服务。",
+    "features": [
+      "腾讯视频会员片库",
+      "账号内管理开通与续费"
+    ],
+    "specs": {
+      "服务品牌": "腾讯视频",
+      "会员档位": "VIP 会员",
+      "会员权益": "腾讯视频会员片库、账号内管理开通与续费",
+      "会员时长": "1 个月"
+    },
+    "includes": "腾讯视频会员片库、账号内管理开通与续费",
+    "price": null,
+    "deliveryType": "official",
+    "official": {
+      "brand": "腾讯视频",
+      "url": "https://film.video.qq.com/",
+      "source": "https://film.qq.com/",
+      "aliases": [
+        "腾讯视频",
+        "腾讯影视",
+        "腾讯视频VIP"
+      ],
+      "planAliases": [
+        "视频VIP",
+        "VIP会员"
+      ],
+      "durationsDays": [
+        30
+      ],
+      "priceFen": 3000,
+      "priceSource": "https://apps.apple.com/cn/app/id1231336508?mt=12",
+      "priceLabel": "App Store 月卡价"
+    },
+    "image": "/shop/images/memberships/tencent-video.webp",
+    "keywords": [
+      "腾讯视频 VIP 会员",
+      "腾讯视频",
+      "腾讯影视",
+      "腾讯视频VIP",
+      "视频VIP",
+      "VIP会员",
+      "腾讯视频会员",
+      "腾讯视频会员充值",
+      "腾讯视频续费",
+      "影视会员"
+    ]
+  },
+  {
+    "id": 52104,
+    "model": "YD-VIP-04",
+    "department": "数字服务",
+    "collection": "影视会员",
+    "category": "影视会员-优酷",
+    "brand": "优酷",
+    "title": "优酷 VIP 会员",
+    "nameEn": "Youku VIP",
+    "description": "追看优酷会员片库中的剧集和综艺，可在支持的片源上选择会员画质。",
+    "story": "追看优酷会员片库中的剧集和综艺，可在支持的片源上选择会员画质。 订单对应一个月的会员服务。",
+    "features": [
+      "会员标识内容",
+      "会员画质与播放权益"
+    ],
+    "specs": {
+      "服务品牌": "优酷",
+      "会员档位": "VIP 会员",
+      "会员权益": "会员标识内容、会员画质与播放权益",
+      "会员时长": "1 个月"
+    },
+    "includes": "会员标识内容、会员画质与播放权益",
+    "price": null,
+    "deliveryType": "official",
+    "official": {
+      "brand": "优酷",
+      "url": "https://pay.youku.com/buy/products.html",
+      "source": "https://svip.youku.com/trade/subscribeagreement",
+      "aliases": [
+        "优酷",
+        "youku",
+        "优酷视频"
+      ],
+      "planAliases": [
+        "视频VIP",
+        "VIP会员"
+      ],
+      "durationsDays": [
+        30
+      ],
+      "priceFen": 2500,
+      "priceSource": "https://apps.apple.com/cn/app/id336141475",
+      "priceLabel": "App Store 月度 VIP 价"
+    },
+    "image": "/shop/images/memberships/youku-vip.webp",
+    "keywords": [
+      "优酷 VIP 会员",
+      "优酷",
+      "youku",
+      "优酷视频",
+      "视频VIP",
+      "VIP会员",
+      "优酷会员",
+      "优酷会员充值",
+      "优酷续费",
+      "影视会员"
+    ]
+  },
+  {
+    "id": 52105,
+    "model": "YD-VIP-05",
+    "department": "数字服务",
+    "collection": "音乐会员",
+    "category": "音乐会员-QQ音乐",
+    "brand": "QQ音乐",
+    "title": "QQ音乐 绿钻豪华版",
+    "nameEn": "QQ Music Green Diamond Deluxe",
+    "description": "听 QQ 音乐会员曲库，在支持的歌曲上使用无损音质和会员下载权益。",
+    "story": "听 QQ 音乐会员曲库，在支持的歌曲上使用无损音质和会员下载权益。 订单对应一个月的会员服务。",
+    "features": [
+      "会员音乐试听",
+      "支持曲目的高品质播放与下载"
+    ],
+    "specs": {
+      "服务品牌": "QQ音乐",
+      "会员档位": "绿钻豪华版",
+      "会员权益": "会员音乐试听、支持曲目的高品质播放与下载",
+      "会员时长": "1 个月"
+    },
+    "includes": "会员音乐试听、支持曲目的高品质播放与下载",
+    "price": null,
+    "deliveryType": "official",
+    "official": {
+      "brand": "QQ音乐",
+      "url": "https://y.qq.com/portal/vipportal/index.html",
+      "source": "https://y.qq.com/portal/vipportal/index.html",
+      "aliases": [
+        "QQ音乐",
+        "QQ Music",
+        "QQMusic",
+        "企鹅音乐"
+      ],
+      "planAliases": [
+        "绿钻",
+        "绿钻豪华版",
+        "豪华绿钻"
+      ],
+      "durationsDays": [
+        30
+      ],
+      "priceFen": 1500,
+      "priceSource": "https://apps.apple.com/cn/app/id414603431",
+      "priceLabel": "App Store 连续包月价"
+    },
+    "image": "/shop/images/memberships/qqmusic-green.webp",
+    "keywords": [
+      "QQ音乐 绿钻豪华版",
+      "QQ音乐",
+      "QQ Music",
+      "QQMusic",
+      "企鹅音乐",
+      "绿钻",
+      "绿钻豪华版",
+      "豪华绿钻",
+      "QQ音乐会员",
+      "QQ音乐会员充值",
+      "QQ音乐续费",
+      "音乐会员"
+    ]
+  },
+  {
+    "id": 52106,
+    "model": "YD-VIP-06",
+    "department": "数字服务",
+    "collection": "音乐会员",
+    "category": "音乐会员-酷狗音乐",
+    "brand": "酷狗音乐",
+    "title": "酷狗音乐 豪华 VIP 会员",
+    "nameEn": "KuGou Music Deluxe VIP",
+    "description": "在酷狗会员中心开通豪华 VIP，收听会员曲库，查看属于该档位的音质和下载权益。",
+    "story": "在酷狗会员中心开通豪华 VIP，收听会员曲库，查看属于该档位的音质和下载权益。 订单对应一个月的会员服务。",
+    "features": [
+      "酷狗账号内生效",
+      "会员曲库与下载权益"
+    ],
+    "specs": {
+      "服务品牌": "酷狗音乐",
+      "会员档位": "豪华 VIP 会员",
+      "会员权益": "酷狗账号内生效、会员曲库与下载权益",
+      "会员时长": "1 个月"
+    },
+    "includes": "酷狗账号内生效、会员曲库与下载权益",
+    "price": null,
+    "deliveryType": "official",
+    "official": {
+      "brand": "酷狗音乐",
+      "url": "https://vip.kugou.com/",
+      "source": "https://vip.kugou.com/recharge/agreement?type=1&ver=8391",
+      "aliases": [
+        "酷狗",
+        "酷狗音乐",
+        "kugou"
+      ],
+      "planAliases": [
+        "豪华VIP",
+        "豪华会员"
+      ],
+      "durationsDays": [
+        30
+      ],
+      "priceFen": 1800,
+      "priceSource": "https://apps.apple.com/cn/app/id472208016",
+      "priceLabel": "App Store 月卡价"
+    },
+    "image": "/shop/images/memberships/kugou-music.webp",
+    "keywords": [
+      "酷狗音乐 豪华 VIP 会员",
+      "酷狗音乐",
+      "酷狗",
+      "kugou",
+      "豪华VIP",
+      "豪华会员",
+      "酷狗音乐会员",
+      "酷狗音乐会员充值",
+      "酷狗音乐续费",
+      "音乐会员"
+    ]
+  },
+  {
+    "id": 52107,
+    "model": "YD-VIP-07",
+    "department": "数字服务",
+    "collection": "音乐会员",
+    "category": "音乐会员-Apple Music",
+    "brand": "Apple Music",
+    "title": "Apple Music 个人方案",
+    "nameEn": "Apple Music Individual",
+    "description": "用自己的 Apple 账户收听 Apple Music，无广告播放，也可下载音乐离线听。",
+    "story": "用自己的 Apple 账户收听 Apple Music，无广告播放，也可下载音乐离线听。 订单对应一个月的会员服务。",
+    "features": [
+      "个人音乐资料库",
+      "无广告聆听与离线播放"
+    ],
+    "specs": {
+      "服务品牌": "Apple Music",
+      "会员档位": "个人方案",
+      "会员权益": "个人音乐资料库、无广告聆听与离线播放",
+      "会员时长": "1 个月"
+    },
+    "includes": "个人音乐资料库、无广告聆听与离线播放",
+    "price": null,
+    "deliveryType": "official",
+    "official": {
+      "brand": "Apple Music",
+      "url": "https://www.apple.com.cn/apple-music/",
+      "source": "https://www.apple.com.cn/apple-music/",
+      "aliases": [
+        "Apple Music",
+        "AppleMusic",
+        "苹果音乐"
+      ],
+      "planAliases": [
+        "个人方案",
+        "个人版",
+        "个人订阅"
+      ],
+      "durationsDays": [
+        30
+      ],
+      "priceFen": 1200,
+      "priceSource": "https://www.apple.com.cn/apple-music/",
+      "priceLabel": "Apple 中国大陆个人月费"
+    },
+    "image": "/shop/images/memberships/apple-music.webp",
+    "keywords": [
+      "Apple Music 个人方案",
+      "Apple Music",
+      "AppleMusic",
+      "苹果音乐",
+      "个人方案",
+      "个人版",
+      "个人订阅",
+      "Apple Music会员",
+      "Apple Music会员充值",
+      "Apple Music续费",
+      "音乐会员"
+    ]
+  },
+  {
+    "id": 52108,
+    "model": "YD-VIP-08",
+    "department": "数字服务",
+    "collection": "办公订阅",
+    "category": "办公订阅-Microsoft 365",
+    "brand": "Microsoft 365",
+    "title": "Microsoft 365 个人版",
+    "nameEn": "Microsoft 365 Personal",
+    "description": "面向一人的 Office 订阅，包含 Word、Excel、PowerPoint 和 1 TB OneDrive 云存储。",
+    "story": "面向一人的 Office 订阅，包含 Word、Excel、PowerPoint 和 1 TB OneDrive 云存储。 订单对应一个月的会员服务。",
+    "features": [
+      "一人使用",
+      "1 TB OneDrive 存储"
+    ],
+    "specs": {
+      "服务品牌": "Microsoft 365",
+      "会员档位": "个人版",
+      "会员权益": "一人使用、1 TB OneDrive 存储",
+      "会员时长": "1 个月"
+    },
+    "includes": "一人使用、1 TB OneDrive 存储",
+    "price": null,
+    "deliveryType": "official",
+    "official": {
+      "brand": "Microsoft 365",
+      "url": "https://www.microsoft.com/zh-cn/d/office-365-personal/cfq7ttc0k5bf",
+      "source": "https://www.microsoft.com/zh-cn/d/office-365-personal/cfq7ttc0k5bf",
+      "aliases": [
+        "Microsoft 365",
+        "Microsoft365",
+        "微软365",
+        "Office 365",
+        "office365"
+      ],
+      "planAliases": [
+        "个人版",
+        "个人订阅",
+        "Personal"
+      ],
+      "durationsDays": [
+        30
+      ],
+      "priceFen": 3900,
+      "priceSource": "https://www.microsoft.com/zh-cn/microsoft-365/buy/compare-all-microsoft-365-products",
+      "priceLabel": "微软中国个人版月费"
+    },
+    "image": "/shop/images/memberships/microsoft365-personal.webp",
+    "keywords": [
+      "Microsoft 365 个人版",
+      "Microsoft 365",
+      "Microsoft365",
+      "微软365",
+      "Office 365",
+      "office365",
+      "个人版",
+      "个人订阅",
+      "Personal",
+      "Microsoft 365会员",
+      "Microsoft 365会员充值",
+      "Microsoft 365续费",
+      "办公订阅"
+    ]
+  },
+  {
+    "id": 52109,
+    "model": "YD-VIP-09",
+    "department": "数字服务",
+    "collection": "办公订阅",
+    "category": "办公订阅-WPS",
+    "brand": "WPS",
+    "title": "WPS 超级会员",
+    "nameEn": "WPS Super Membership",
+    "description": "在 WPS 中使用会员提供的 PDF 转换、编辑和文档模板。",
+    "story": "在 WPS 中使用会员提供的 PDF 转换、编辑和文档模板。 订单对应一个月的会员服务。",
+    "features": [
+      "PDF 转换与编辑",
+      "文档素材与模板"
+    ],
+    "specs": {
+      "服务品牌": "WPS",
+      "会员档位": "超级会员",
+      "会员权益": "PDF 转换与编辑、文档素材与模板",
+      "会员时长": "1 个月"
+    },
+    "includes": "PDF 转换与编辑、文档素材与模板",
+    "price": null,
+    "deliveryType": "official",
+    "official": {
+      "brand": "WPS",
+      "url": "https://vip.wps.cn/privilege_page/",
+      "source": "https://vip.wps.cn/privilege_page/?csource=pc_cloud_personalpanel",
+      "aliases": [
+        "WPS",
+        "WPS Office",
+        "金山办公"
+      ],
+      "planAliases": [
+        "超级会员",
+        "普通超级会员"
+      ],
+      "durationsDays": [
+        30
+      ],
+      "priceFen": 2800,
+      "priceSource": "https://apps.apple.com/cn/app/id599852710",
+      "priceLabel": "App Store 一个月超级会员价"
+    },
+    "image": "/shop/images/memberships/wps-super.webp",
+    "keywords": [
+      "WPS 超级会员",
+      "WPS",
+      "WPS Office",
+      "金山办公",
+      "超级会员",
+      "普通超级会员",
+      "WPS会员",
+      "WPS会员充值",
+      "WPS续费",
+      "办公订阅"
+    ]
+  },
+  {
+    "id": 52110,
+    "model": "YD-VIP-10",
+    "department": "数字服务",
+    "collection": "云存储会员",
+    "category": "云存储会员-百度网盘",
+    "brand": "百度网盘",
+    "title": "百度网盘 超级会员 SVIP",
+    "nameEn": "Baidu Netdisk Super VIP",
+    "description": "为百度网盘账号开通 SVIP，使用会员云空间和下载提速等权益。",
+    "story": "为百度网盘账号开通 SVIP，使用会员云空间和下载提速等权益。 订单对应一个月的会员服务。",
+    "features": [
+      "会员云存储空间",
+      "会员下载与文件管理权益"
+    ],
+    "specs": {
+      "服务品牌": "百度网盘",
+      "会员档位": "超级会员 SVIP",
+      "会员权益": "会员云存储空间、会员下载与文件管理权益",
+      "会员时长": "1 个月"
+    },
+    "includes": "会员云存储空间、会员下载与文件管理权益",
+    "price": null,
+    "deliveryType": "official",
+    "official": {
+      "brand": "百度网盘",
+      "url": "https://yun.baidu.com/buy/center?tag=7",
+      "source": "https://yun.baidu.com/disk/help?tab=pc",
+      "aliases": [
+        "百度网盘",
+        "百度云盘",
+        "百度云",
+        "Baidu Netdisk"
+      ],
+      "planAliases": [
+        "超级会员",
+        "SVIP",
+        "网盘超级会员"
+      ],
+      "durationsDays": [
+        30
+      ],
+      "priceFen": 4000,
+      "priceSource": "https://apps.apple.com/cn/app/id547166701?platform=ipad",
+      "priceLabel": "App Store 超级会员月卡价"
+    },
+    "image": "/shop/images/memberships/baidu-drive.webp",
+    "keywords": [
+      "百度网盘 超级会员 SVIP",
+      "百度网盘",
+      "百度云盘",
+      "百度云",
+      "Baidu Netdisk",
+      "超级会员",
+      "SVIP",
+      "网盘超级会员",
+      "百度网盘会员",
+      "百度网盘会员充值",
+      "百度网盘续费",
+      "云存储会员"
+    ]
+  }
+]

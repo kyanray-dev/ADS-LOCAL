@@ -1,0 +1,52 @@
+[
+  {
+    "id": 52002, "model": "YD-SVC-MENU", "department": "数字服务", "collection": "数字模板", "category": "数字模板-一周菜单",
+    "brand": "有点东西", "title": "一周菜单与采购清单打印模板", "nameEn": "Weekly Menu and Grocery Planner",
+    "description": "七天三餐排在一张 A4 模板里，旁边可以填写果蔬、肉蛋、主食和调味品采购清单。点进空格就能编辑。",
+    "story": "下载后用浏览器打开，填好本周菜单即可打印或另存 PDF。保留空白原文件，每周都能重新安排。",
+    "features": ["一周 21 餐规划格", "四类采购清单", "浏览器编辑和打印"],
+    "specs": {"服务方": "有点东西", "文件格式": "HTML 打印模板", "有效期": "单件购买可在当前浏览器长期领取", "交付方式": "订单提交后下载", "纸张": "A4"},
+    "includes": "可填写的一周菜单与采购清单", "price": 3.9, "priceBasis": 9.75, "deliveryType": "digital", "service": {"kind":"resource","key":"menu-week"},
+    "image": "/shop/images/services/menu-week.webp", "keywords": ["一周菜单","三餐计划","菜谱计划表","采购清单模板","菜单打印模板","电子菜单计划"]
+  },
+  {
+    "id": 52003, "model": "YD-SVC-LEDGER", "department": "数字服务", "collection": "数字模板", "category": "数字模板-收支记账",
+    "brand": "有点东西", "title": "家庭月度收支电子记账表", "nameEn": "Household Monthly Ledger",
+    "description": "按日期记下收入、支出、类别和支付方式，连续 31 行余额公式会逐笔汇总本月净收支。",
+    "story": "用 Excel、Numbers 或其他支持 CSV 的表格软件打开。每月保留一份副本，可以按类别筛选家庭开销。",
+    "features": ["日期、类别、摘要和支付方式分栏", "31 行净收支累计公式"],
+    "specs": {"服务方": "有点东西", "文件格式": "UTF-8 CSV", "有效期": "单件购买可在当前浏览器长期领取", "交付方式": "订单提交后下载"},
+    "includes": "家庭收支电子表格", "price": 3.9, "priceBasis": 9.75, "deliveryType": "digital", "service": {"kind":"resource","key":"budget-ledger"},
+    "image": "/shop/images/services/budget-ledger.webp", "keywords": ["家庭记账表","记账模板","收支电子表格","月度收支表","家庭账本模板","记账表下载"]
+  },
+  {
+    "id": 52004, "model": "YD-SVC-TRIP", "department": "数字服务", "collection": "数字模板", "category": "数字模板-旅行规划",
+    "brand": "有点东西", "title": "旅行行程与预算电子表格", "nameEn": "Trip Itinerary and Budget Worksheet",
+    "description": "把出发时间、目的地、交通和预订备注排在同一行，同时对比预算与实际花费。",
+    "story": "下载表格后在手机或电脑填写。交通、住宿、用餐、活动可分行记录，差额公式与表尾合计方便出行后核账。",
+    "features": ["24 项行程规划位", "预算、实付和结余自动合计"],
+    "specs": {"服务方": "有点东西", "文件格式": "UTF-8 CSV", "有效期": "单件购买可在当前浏览器长期领取", "交付方式": "订单提交后下载"},
+    "includes": "可编辑行程及预算表", "price": 4.9, "priceBasis": 12.25, "deliveryType": "digital", "service": {"kind":"resource","key":"travel-plan"},
+    "image": "/shop/images/services/travel-plan.webp", "keywords": ["旅行行程表","旅行预算模板","行程规划表","旅行预算表","电子行程单模板"]
+  },
+  {
+    "id": 52005, "model": "YD-SVC-FOCUS", "department": "数字服务", "collection": "效率工具", "category": "效率工具-学习专注",
+    "brand": "有点东西", "title": "番茄钟学习计划工具", "nameEn": "Offline Study Focus Timer",
+    "description": "为当前任务开启 25 分钟专注、5 分钟短休或 15 分钟长休。计时可以暂停和继续，完成后再选择下一段。",
+    "story": "下载后直接在浏览器打开，写下当前任务就能开始。无需安装应用，断网时也能计时。",
+    "features": ["三档专注和休息时长", "开始、暂停和重置", "本地离线运行"],
+    "specs": {"服务方": "有点东西", "文件格式": "离线 HTML 工具", "有效期": "单件购买可在当前浏览器长期领取", "交付方式": "订单提交后下载"},
+    "includes": "番茄钟与任务填写工具", "price": 4.9, "priceBasis": 12.25, "deliveryType": "digital", "service": {"kind":"resource","key":"study-focus"},
+    "image": "/shop/images/services/study-focus.webp", "keywords": ["番茄钟软件","专注计时工具","学习计时工具","学习计划工具","番茄工作法计时器"]
+  },
+  {
+    "id": 52006, "model": "YD-SVC-PLANT", "department": "数字服务", "collection": "效率工具", "category": "效率工具-日历提醒",
+    "brand": "有点东西", "title": "植物浇水提醒日历生成工具", "nameEn": "Plant Care Calendar Generator",
+    "description": "填写植物名称、首次提醒日期和相隔天数，生成循环日历文件，再导入自己的日历应用。",
+    "story": "阳台上的薄荷和书桌上的绿萝可以分别生成日程。每份日历按自己设定的周期重复 24 次，提醒时间随导入设备的当地时间显示。",
+    "features": ["自选植物名称、日期和时间", "导出标准 ICS 日历", "每份日程循环 24 次"],
+    "specs": {"服务方": "有点东西", "文件格式": "离线 HTML 工具，可生成 ICS 文件", "有效期": "单件购买可在当前浏览器长期领取", "交付方式": "订单提交后下载"},
+    "includes": "植物养护日历生成工具", "price": 3.9, "priceBasis": 9.75, "deliveryType": "digital", "service": {"kind":"resource","key":"plant-calendar"},
+    "image": "/shop/images/services/plant-calendar.webp", "keywords": ["浇水提醒日历","植物养护日历","植物日历提醒生成器","浇水提醒工具","养花提醒日历"]
+  }
+]

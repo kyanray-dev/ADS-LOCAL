@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Assistant</title>
+<script src="/static/vendor/markdown-it-15.0.3.min.js"></script>
+<script src="/static/viewability.js"></script>
+<style>
+:root {
+  --bg: #1a1a2e;
+  --surface: #16213e;
+  --surface2: #0f3460;
+  --text: #e8e8e8;
+  --text-secondary: #a0a0b0;
+  --accent: #7c6ff7;
+  --accent-hover: #9d93f9;
+  --user-bg: #2d2b55;
+  --input-bg: #1e1e3a;
+  --border: rgba(255,255,255,0.06);
+}
+.light {
+  --bg: #f8f9fa;
+  --surface: #ffffff;
+  --surface2: #f0f0f5;
+  --text: #1a1a2e;
+  --text-secondary: #5f6368;
+  --accent: #6750a4;
+  --accent-hover: #7c6ff7;
+  --user-bg: #e8def8;
+  --input-bg: #ffffff;
+  --border: rgba(0,0,0,0.08);
+}
+.eye-care {
+  --bg: #f5f0e8;
+  --surface: #faf6ef;
+  --surface2: #ede8df;
+  --text: #3d3929;
+  --text-secondary: #7a7262;
+  --accent: #8b7355;
+  --accent-hover: #a68b6b;
+  --user-bg: #e8e0d0;
+  --input-bg: #faf6ef;
+  --border: rgba(80,60,30,0.1);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Google Sans', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; flex-direction: column; transition: background 0.3s, color 0.3s; }
+body.centered .chat-area { display: flex; align-items: center; justify-content: center; }
+body.centered .input-area { position: absolute; top: 58%; left: 50%; transform: translateX(-50%); width: 100%; border-top: none; }
+body.centered .welcome { padding: 0 20px 80px; }
+.header { padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.header-left { display: flex; align-items: center; gap: 12px; }
+.logo { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #7c6ff7, #c084fc); display: flex; align-items: center; justify-content: center; }
+.logo svg { width: 18px; height: 18px; fill: #fff; }
+.header-title { font-size: 18px; font-weight: 500; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.theme-toggle { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--surface2); color: var(--text); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+.theme-toggle:hover { background: var(--accent); color: #fff; }
+.chat-area { flex: 1; overflow-y: auto; padding: 24px 16px; }
+.chat-inner { max-width: 720px; margin: 0 auto; }
+.welcome { text-align: center; padding: 80px 20px; }
+.welcome h2 { font-size: 28px; font-weight: 400; margin-bottom: 8px; background: linear-gradient(135deg, #7c6ff7, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.welcome p { color: var(--text-secondary); font-size: 15px; }
+.msg { margin-bottom: 24px; display: flex; gap: 12px; animation: fadeIn 0.3s ease; }
+.msg.user { justify-content: flex-end; }
+.msg.user .msg-content { background: var(--user-bg); border-radius: 20px 20px 4px 20px; max-width: 70%; padding: 12px 18px; }
+.msg.assistant .msg-content { max-width: 85%; line-height: 1.7; font-size: 15px; }
+.msg.assistant .msg-content p { margin-bottom: 8px; }
+.msg.assistant .msg-content p:last-child { margin-bottom: 0; }
+.msg-content { overflow-wrap: anywhere; }
+.msg-content pre, .msg-content table { max-width: 100%; overflow-x: auto; }
+.msg-content img { max-width: 100%; height: auto; }
+.send-error { max-width: 720px; margin: 0 auto 8px; color: var(--text); font-size: 14px; }
+.send-error:empty { display: none; }
+.msg.assistant .msg-content ul, .msg.assistant .msg-content ol { margin: 8px 0; padding-left: 20px; }
+.msg.assistant .msg-content li { margin-bottom: 4px; }
+.msg.assistant .msg-content strong { font-weight: 600; }
+.msg.assistant .msg-content table { border-collapse: collapse; margin: 8px 0; font-size: 13px; }
+.msg.assistant .msg-content th, .msg.assistant .msg-content td { border: 1px solid var(--border); padding: 6px 10px; }
+.msg.assistant .msg-content hr { border: none; border-top: 1px solid var(--border); margin: 12px 0; }
+.msg.assistant .msg-content code { background: var(--surface2); padding: 2px 5px; border-radius: 4px; font-size: 13px; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #7c6ff7, #c084fc); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.avatar svg { width: 16px; height: 16px; fill: #fff; }
+.msg.user .avatar { display: none; }
+.ad-inline { margin-top: 12px; padding: 10px 14px; background: var(--surface2); border-radius: 12px; border: 1px solid var(--border); display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); transition: background 0.2s; }
+.ad-inline:hover { background: var(--accent); color: #fff; }
+.ad-inline:hover .ad-inline-desc { color: rgba(255,255,255,0.8); }
+.ad-inline:hover .ad-inline-badge { background: rgba(255,255,255,0.2); color: #fff; }
+.ad-inline-image { width: 52px; height: 52px; border-radius: 8px; background: var(--surface); object-fit: cover; flex-shrink: 0; }
+.ad-inline-body { flex: 1; min-width: 0; }
+.ad-inline-title { font-size: 14px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ad-inline-desc { font-size: 12px; color: var(--text-secondary); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ad-inline-badge { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: var(--surface); color: var(--text-secondary); flex-shrink: 0; }
+.input-area { padding: 16px; border-top: 1px solid var(--border); }
+.input-box { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 10px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 24px; padding: 6px 6px 6px 20px; transition: border-color 0.2s; }
+.input-box:focus-within { border-color: var(--accent); }
+.input-box input { flex: 1; min-width: 0; border: none; background: transparent; font-size: 15px; color: var(--text); outline: none; }
+.input-box input::placeholder { color: var(--text-secondary); }
+.send-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: var(--accent); color: #fff; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+.send-btn:hover { background: var(--accent-hover); }
+.send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.typing span { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin: 0 2px; animation: bounce 1.2s infinite; }
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce { 0%,80%,100% { transform: translateY(0); } 40% { transform: translateY(-6px); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body class="centered">
+<div class="header">
+  <div class="header-left">
+    <div class="logo"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/></svg></div>
+    <span class="header-title">AI Assistant</span>
+  </div>
+  <div class="header-right">
+    <button class="theme-toggle" id="themeBtn" title="切换主题">🌙</button>
+    <button class="theme-toggle" id="eyeCareBtn" title="护眼模式">👁</button>
+  </div>
+</div>
+<div class="chat-area" id="chatArea">
+  <div class="chat-inner" id="chatContainer">
+    <div class="welcome"><h2>你好，有什么可以帮你的？</h2><p>对话中的广告来自模拟商城，广告展示、点击和购物操作用于效果研究。</p></div>
+  </div>
+</div>
+<div class="input-area">
+  <p class="send-error" id="sendError" role="alert"></p>
+  <form class="input-box" id="composer">
+    <input type="text" id="userInput" aria-label="消息" placeholder="输入你的问题..." autocomplete="off">
+    <button class="send-btn" id="sendBtn" type="submit" aria-label="发送"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+  </form>
+</div>
+<script>
+const chatArea = document.getElementById('chatArea');
+const chatContainer = document.getElementById('chatContainer');
+const userInput = document.getElementById('userInput');
+const sendBtn = document.getElementById('sendBtn');
+const themeBtn = document.getElementById('themeBtn');
+const eyeCareBtn = document.getElementById('eyeCareBtn');
+const messages = [];
+const markdown = window.markdownit?.({ html: false, linkify: true });
+const sendError = document.getElementById('sendError');
+const adImpressions = new AdImpressions(async (_element, id) => {
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const response = await fetch('/api/ad-events', {
+        method: 'POST', headers: {'Content-Type': 'application/json'}, keepalive: true,
+        body: JSON.stringify({ tracking_id: id, event: 'impression' }),
+        signal: AbortSignal.timeout(5000),
+      });
+      if (response.status < 500) return;
+    } catch (error) {
+      if (attempt === 2) console.warn('广告曝光未送达', error.message);
+    }
+  }
+});
+
+let theme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+applyTheme(theme);
+
+window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', e => {
+  if (theme !== 'eye-care') { theme = e.matches ? 'light' : 'dark'; applyTheme(theme); }
+});
+
+function applyTheme(t) {
+  document.body.classList.remove('light', 'eye-care');
+  if (t === 'light') document.body.classList.add('light');
+  else if (t === 'eye-care') document.body.classList.add('eye-care');
+  themeBtn.textContent = t === 'dark' ? '🌙' : t === 'light' ? '☀️' : '🌙';
+  eyeCareBtn.style.opacity = t === 'eye-care' ? '1' : '0.5';
+}
+
+themeBtn.addEventListener('click', () => {
+  theme = theme === 'dark' ? 'light' : 'dark';
+  applyTheme(theme);
+});
+
+eyeCareBtn.addEventListener('click', () => {
+  theme = theme === 'eye-care' ? 'dark' : 'eye-care';
+  applyTheme(theme);
+});
+
+function addAd(content, ad) {
+  let url;
+  try { url = new URL(ad.link, location.href); } catch { return; }
+  if (url.origin !== location.origin) return;
+  const card = document.createElement('a');
+  card.className = 'ad-inline';
+  card.href = url.href;
+  card.target = '_blank';
+  card.rel = 'sponsored noopener noreferrer';
+  card.innerHTML = `<div class="ad-inline-body"><div class="ad-inline-title"></div><div class="ad-inline-desc"></div></div>
+    <span class="ad-inline-badge">广告</span>`;
+  if (ad.image && ad.image.startsWith('/shop/images/')) {
+    const image = document.createElement('img');
+    image.className = 'ad-inline-image';
+    image.src = ad.image;
+    image.alt = '';
+    card.prepend(image);
+  }
+  card.querySelector('.ad-inline-title').textContent = ad.title || '';
+  card.querySelector('.ad-inline-desc').textContent = ad.description || '';
+  content.appendChild(card);
+  if (ad.tracking_id) adImpressions.observe(card, ad.tracking_id);
+}
+
+function addMessage(role) {
+  const message = document.createElement('div');
+  message.className = 'msg ' + role;
+  if (role === 'assistant') {
+    const avatar = document.querySelector('.logo').cloneNode(true);
+    avatar.className = 'avatar';
+    avatar.setAttribute('aria-hidden', 'true');
+    message.appendChild(avatar);
+  }
+  const content = document.createElement('div');
+  content.className = 'msg-content';
+  message.appendChild(content);
+  chatContainer.appendChild(message);
+  return content;
+}
+
+document.getElementById('composer').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const text = userInput.value.trim();
+  if (!text || sendBtn.disabled) return;
+  sendBtn.disabled = true;
+  userInput.readOnly = true;
+  userInput.value = '';
+  sendError.textContent = '';
+  document.body.classList.remove('centered');
+  const welcome = chatContainer.querySelector('.welcome');
+  if (welcome) welcome.hidden = true;
+
+  const turn = {role: 'user', content: text};
+  const userBubble = addMessage('user');
+  userBubble.textContent = text;
+  const assistantBubble = addMessage('assistant');
+  assistantBubble.innerHTML = '<div class="typing" role="status" aria-label="正在生成回复"><span></span><span></span><span></span></div>';
+  chatArea.scrollTop = chatArea.scrollHeight;
+
+  try {
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({messages: [...messages, turn], style: 'friendly'}),
+      signal: AbortSignal.timeout(75000),
+    });
+    const data = await response.json().catch(() => null);
+    if (!response.ok) {
+      sendError.textContent = typeof data?.detail === 'string' ? data.detail : `请求失败（HTTP ${response.status}），请重试。`;
+    } else if (!data || typeof data.reply !== 'string' || !data.reply.trim()) {
+      sendError.textContent = '未收到有效回复，请重试。';
+    } else {
+      if (markdown) assistantBubble.innerHTML = markdown.render(data.reply);
+      else assistantBubble.textContent = data.reply;
+      if (data.ad) addAd(assistantBubble, data.ad);
+      messages.push(turn, {role: 'assistant', content: data.reply});
+      welcome?.remove();
+    }
+  } catch (error) {
+    sendError.textContent = error.name === 'TimeoutError' ? '回复超时，请重试。' : '无法连接对话服务，请检查网络后重试。';
+  } finally {
+    if (sendError.textContent) {
+      userBubble.parentElement.remove();
+      assistantBubble.parentElement.remove();
+      userInput.value = text;
+      if (welcome) {
+        welcome.hidden = false;
+        document.body.classList.add('centered');
+      }
+    }
+    sendBtn.disabled = false;
+    userInput.readOnly = false;
+    userInput.focus();
+    chatArea.scrollTop = chatArea.scrollHeight;
+  }
+});
+</script>
+</body>
+</html>
